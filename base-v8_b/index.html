@@ -662,6 +662,27 @@
     .apply-back:hover { color:var(--fg); }
     .apply-back[hidden] { display:none; }
     .apply-card .progress { margin-bottom:20px; }
+    .apply-bar { height:4px; background:var(--line); border-radius:4px; overflow:hidden; margin-bottom:20px; }
+    .apply-bar i { display:block; height:100%; width:15%; background:linear-gradient(90deg, #ff8a5c, var(--accent)); border-radius:4px; transition:width 0.5s cubic-bezier(.2,.8,.2,1); }
+    .apply-pct { font-variant-numeric:tabular-nums; }
+    .slot-days { display:flex; gap:8px; overflow-x:auto; padding-bottom:6px; margin-bottom:14px; scrollbar-width:thin; -webkit-overflow-scrolling:touch; }
+    .slot-day { flex:0 0 auto; min-width:68px; padding:10px 8px; border:1px solid var(--line-strong); border-radius:12px; background:rgba(255,255,255,0.03); color:var(--fg); font-family:inherit; cursor:pointer; text-align:center; line-height:1.2; transition:border-color .2s, background .2s; }
+    .slot-day small { display:block; font-size:0.66rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--muted); }
+    .slot-day b { display:block; font-size:1.15rem; margin:2px 0; }
+    .slot-day:hover { border-color:rgba(255,255,255,0.3); }
+    .slot-day.on { border-color:var(--accent); background:rgba(255,104,62,0.1); }
+    .slot-day.on small { color:var(--accent); }
+    .slot-times { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; max-height:228px; overflow-y:auto; padding-right:2px; }
+    @media (max-width:520px) { .slot-times { grid-template-columns:repeat(3,1fr); } }
+    .slot-time { padding:11px 4px; border:1px solid var(--line-strong); border-radius:10px; background:rgba(255,255,255,0.03); color:var(--fg); font:600 0.9rem/1 inherit; font-family:inherit; cursor:pointer; font-variant-numeric:tabular-nums; transition:border-color .2s, background .2s; }
+    .slot-time:hover { border-color:rgba(255,255,255,0.3); }
+    .slot-time.on { border-color:var(--accent); background:var(--accent); color:#0a0a0a; }
+    .slot-tz { font-size:0.75rem; color:var(--muted); margin-top:10px; }
+    .slot-msg { font-size:0.85rem; color:var(--muted); padding:18px 0; text-align:center; }
+    .slot-msg a { color:var(--accent); }
+    .slot-err { font-size:0.82rem; color:#ff8a7a; margin-top:10px; }
+    .slot-skel { height:58px; border-radius:12px; background:linear-gradient(90deg, rgba(255,255,255,0.04), rgba(255,255,255,0.08), rgba(255,255,255,0.04)); background-size:200% 100%; animation:slotSk 1.2s infinite linear; }
+    @keyframes slotSk { to { background-position:-200% 0; } }
     .apply-q { font-size:clamp(1.2rem,2.6vw,1.5rem); font-weight:700; line-height:1.25; margin-bottom:6px; }
     .apply-help { font-size:0.88rem; color:var(--muted); margin-bottom:16px; }
     .apply-card .options { gap:8px; }
@@ -1227,7 +1248,7 @@
           <div class="v5-video-shell">
             <div class="vsl-player" id="core-vsl-player">
               <video id="core-vsl-video" playsinline webkit-playsinline disablepictureinpicture controlslist="nofullscreen nodownload noremoteplayback" preload="metadata" poster="../assets/vsl/base-vsl-v9-poster.jpg">
-                <source src="../assets/vsl/RISE_BASE_VSL_v9.mp4" type="video/mp4">
+                <source src="../assets/vsl/RISE_BASE_VSL_v10.mp4" type="video/mp4">
               </video>
               <div class="vsl-play-overlay" id="core-vsl-overlay">
                 <svg viewBox="0 0 80 80" fill="none"><circle cx="40" cy="40" r="38" fill="rgba(255,104,62,0.9)"/><polygon points="32,24 60,40 32,56" fill="#0a0a0a"/></svg>
@@ -1245,8 +1266,8 @@
 
       <div class="v5-apply-wrap">
         <div class="apply-card" id="apply">
-          <div class="apply-top"><span>Apply for your spot</span><button type="button" class="apply-back" id="apply-back" hidden>&larr; Back</button><span id="apply-stepnum">Step 1 of 3</span></div>
-          <div class="progress" id="apply-progress"><span class="done"></span><span></span><span></span></div>
+          <div class="apply-top"><span>Apply for your spot</span><button type="button" class="apply-back" id="apply-back" hidden>&larr; Back</button><span class="apply-pct" id="apply-stepnum">15%</span></div>
+          <div class="apply-bar" id="apply-progress" role="progressbar" aria-label="Application progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="15"><i></i></div>
           <div id="apply-body"></div>
         </div>
         <p class="form-note"><strong class="js-next-start">Next group starts 1 December</strong> &middot; Takes 60 seconds &middot; No payment required</p>
@@ -1569,7 +1590,22 @@
       var COMMITS = ["Yes, I\u2019m ready.", "Yes, with a payment plan or more time.", "Not sure yet, let\u2019s talk.", "Not right now."];
       var st = { step: 0, genre: "", commit: "", name: "", phone: "", email: "" };
       var body = document.getElementById("apply-body"), back = document.getElementById("apply-back");
-      var stepnum = document.getElementById("apply-stepnum"), bars = document.querySelectorAll("#apply-progress span");
+      var stepnum = document.getElementById("apply-stepnum"), barWrap = document.getElementById("apply-progress"), bar = barWrap.querySelector("i");
+      function qualifies() { return COMMITS.indexOf(st.commit) > -1 && COMMITS.indexOf(st.commit) < 2 && GENRES.indexOf(st.genre) > -1 && GENRES.indexOf(st.genre) < 5; }
+      function decided() { return st.commit !== "" && st.genre !== ""; }
+      function totalSteps() { return (!decided() || qualifies()) ? 4 : 3; }
+      function pct() { return Math.round(((st.step + 0.6) / totalSteps()) * 100); }
+      var BOOK_API = "https://rnegaikmtgcjyyykqocp.supabase.co/functions/v1/rise-booking";
+      var FALLBACK_URL = "https://book.riseartistacademy.com/widget/booking/aS4pjz9Hwf96QGdEhatG";
+      var TZ = (function(){ try { return Intl.DateTimeFormat().resolvedOptions().timeZone || "Europe/Amsterdam"; } catch(e) { return "Europe/Amsterdam"; } })();
+      var slotsP = null, slots = null, slotDay = "", slotTime = "";
+      function loadSlots(force) {
+        if (slotsP && !force) return slotsP;
+        slotsP = fetch(BOOK_API + "?tz=" + encodeURIComponent(TZ)).then(function(r) { return r.json(); }).then(function(j) {
+          if (!j || !j.ok) throw new Error((j && j.error) || "slots"); slots = j.slots || {}; return slots;
+        }).catch(function(e) { slotsP = null; throw e; });
+        return slotsP;
+      }
       if (!body) return;
       function esc(t) { return String(t).replace(/[&<>"]/g, function(c) { return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
       function choice(title, help, opts, key) {
@@ -1580,8 +1616,7 @@
       }
       function render() {
         back.hidden = st.step === 0;
-        stepnum.textContent = "Step " + (st.step + 1) + " of 3";
-        bars.forEach(function(b, i) { b.classList.toggle("done", i <= st.step); });
+        var P = pct(); stepnum.textContent = P + "%"; bar.style.width = P + "%"; barWrap.setAttribute("aria-valuenow", P);
         if (st.step === 0) {
           body.innerHTML = choice("What is your main music genre?", "Select the genre you primarily produce or want to produce.", GENRES, "genre");
           // mobile: genre list scrolls inside the card so the form stays compact
@@ -1601,23 +1636,25 @@
           }
         } else if (st.step === 1) {
           body.innerHTML = choice(COMMIT_T, COMMIT_Q, COMMITS, "commit");
-        } else {
-          body.innerHTML = '<h2 class="apply-q">Where can we reach you?</h2><p class="apply-help">Last step. The Rise team uses your details and answers to follow up on your application.</p>' +
+        } else if (st.step === 2) {
+          if (qualifies()) loadSlots().catch(function(){}); // warm up the calendar while they type
+          body.innerHTML = '<h2 class="apply-q">Where can we reach you?</h2><p class="apply-help">Almost there. The Rise team uses your details and answers to follow up on your application.</p>' +
             '<form class="form-step" id="apply-form"><div class="form-row">' +
             '<input type="text" name="name" placeholder="Your full name" autocomplete="name" required value="' + esc(st.name) + '">' +
             '<input type="tel" name="phone" placeholder="WhatsApp number (incl. country code)" autocomplete="tel" required value="' + esc(st.phone || (window._dialCode || "")) + '">' +
             '<input type="email" name="email" placeholder="you@example.com" autocomplete="email" required value="' + esc(st.email) + '">' +
             '<label class="apply-consent"><input type="checkbox" name="consent" required><span>I agree that Rise Artist Academy may contact me by email, phone and WhatsApp using the information I provide.</span></label>' +
-            '</div><button type="submit" class="btn-continue">Apply for ' + LABEL + ' &rarr;</button></form>';
+            '</div><button type="submit" class="btn-continue">' + (qualifies() ? 'Choose your call time &rarr;' : 'Send my application &rarr;') + '</button></form>';
           document.getElementById("apply-form").addEventListener("submit", function(e) {
             e.preventDefault();
             var fd = new FormData(e.target);
             st.name = fd.get("name"); st.phone = fd.get("phone"); st.email = fd.get("email");
-            var p = new URLSearchParams();
-            p.set("name", st.name); p.set("email", st.email); p.set("phone", st.phone);
-            p.set("genre", st.genre); p.set("commitment", st.commit); p.set("program", PROGRAM);
-            window.location.href = "/academy-thankyou-v3/?" + p.toString();
+            if (!qualifies()) { renderDone(); return; }
+            st.step = 3; render();
           });
+          return;
+        } else {
+          renderSlots();
           return;
         }
         body.querySelectorAll(".option").forEach(function(b) {
@@ -1628,6 +1665,65 @@
             setTimeout(function() { st.step++; render(); }, 200);
           });
         });
+      }
+      function renderDone() {
+        // Demo only: in the live site this is where the intake webhook fires. Not sent anywhere from this prototype.
+        stepnum.textContent = "100%"; bar.style.width = "100%"; barWrap.setAttribute("aria-valuenow", 100); back.hidden = true;
+        var orange = COMMITS.indexOf(st.commit) === 2 && GENRES.indexOf(st.genre) < 5;
+        body.innerHTML = '<h2 class="apply-q">Thanks, ' + esc(String(st.name).split(" ")[0]) + '</h2><p class="apply-help">' +
+          (orange ? 'We will message you on WhatsApp to see if a call makes sense for you.' : 'We received your application and will follow up by email.') + '</p>';
+      }
+      // Bookable window: the next 2 working days from now (weekend skipped), e.g. Thursday 16:00 runs to Monday 16:00
+      function cutoff() { var d = new Date(), n = 0; while (n < 2) { d = new Date(d.getTime() + 864e5); var w = d.getDay(); if (w !== 0 && w !== 6) n++; } return d.getTime(); }
+      function inWindow(sl) { var c = cutoff(), out = {}; Object.keys(sl).forEach(function(k) { var t = (sl[k] || []).filter(function(x) { return new Date(x).getTime() <= c; }); if (t.length) out[k] = t; }); return out; }
+      function renderSlots(msg) {
+        body.innerHTML = '<h2 class="apply-q">Pick a time for your call</h2><p class="apply-help">A free 30-minute introduction call with the Rise team. Choose what suits you.</p>' +
+          '<div id="slot-ui"><div class="slot-days">' + '<div class="slot-skel" style="flex:0 0 68px"></div>'.repeat(5) + '</div><div class="slot-skel" style="height:120px"></div></div>';
+        loadSlots().then(function(all) {
+          var sl = inWindow(all);
+          var days = Object.keys(sl).sort();
+          var ui = document.getElementById("slot-ui"); if (!ui) return;
+          if (!days.length) { ui.innerHTML = '<p class="slot-msg">No times available right now. <a href="' + FALLBACK_URL + '" target="_blank" rel="noopener">Open the booking page</a> or we will reach out on WhatsApp.</p>'; return; }
+          if (!slotDay || days.indexOf(slotDay) < 0) { slotDay = days[0]; slotTime = ""; }
+          var dayBtns = days.map(function(d) {
+            var dt = new Date(d + "T12:00:00");
+            return '<button type="button" class="slot-day' + (d === slotDay ? ' on' : '') + '" data-d="' + d + '"><small>' + dt.toLocaleDateString("en-GB", { weekday: "short" }) + '</small><b>' + dt.getDate() + '</b><small>' + dt.toLocaleDateString("en-GB", { month: "short" }) + '</small></button>';
+          }).join("");
+          var times = (sl[slotDay] || []).map(function(t) {
+            var lbl = new Date(t).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: TZ });
+            return '<button type="button" class="slot-time' + (t === slotTime ? ' on' : '') + '" data-t="' + esc(t) + '">' + lbl + '</button>';
+          }).join("");
+          ui.innerHTML = '<div class="slot-days">' + dayBtns + '</div><div class="slot-times">' + times + '</div>' +
+            '<p class="slot-tz">Times shown in your timezone (' + esc(TZ.replace(/_/g, " ")) + ')</p>' + (msg ? '<p class="slot-err">' + esc(msg) + '</p>' : '') +
+            '<input type="text" name="website" id="slot-hp" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">' +
+            '<button type="button" class="btn-continue" id="slot-book"' + (slotTime ? '' : ' disabled') + '>' + (slotTime ? 'Book my call &rarr;' : 'Select a time') + '</button>';
+          var on = ui.querySelector(".slot-day.on"); if (on && on.scrollIntoView) on.parentNode.scrollLeft = on.offsetLeft - on.parentNode.offsetLeft - 8;
+          ui.querySelectorAll(".slot-day").forEach(function(b) { b.addEventListener("click", function() { slotDay = b.getAttribute("data-d"); slotTime = ""; renderSlots(); }); });
+          ui.querySelectorAll(".slot-time").forEach(function(b) { b.addEventListener("click", function() { slotTime = b.getAttribute("data-t"); renderSlots(); }); });
+          document.getElementById("slot-book").addEventListener("click", book);
+        }).catch(function() {
+          var ui = document.getElementById("slot-ui");
+          if (ui) ui.innerHTML = '<p class="slot-msg">We could not load the calendar. <a href="#" id="slot-retry">Try again</a> or <a href="' + FALLBACK_URL + '" target="_blank" rel="noopener">open the booking page</a>.</p>';
+          var r = document.getElementById("slot-retry"); if (r) r.addEventListener("click", function(e) { e.preventDefault(); renderSlots(); });
+        });
+      }
+      function book() {
+        var btn = document.getElementById("slot-book"); if (!slotTime || !btn) return;
+        btn.disabled = true; btn.innerHTML = "Booking your call&hellip;";
+        fetch(BOOK_API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({
+          action: "book", name: st.name, email: st.email, phone: st.phone, genre: st.genre, commit: st.commit,
+          program: PROGRAM, page: "base-v8_b", startTime: slotTime, tz: TZ, website: (document.getElementById("slot-hp") || {}).value || ""
+        }) }).then(function(r) { return r.json(); }).then(function(j) {
+          if (j && j.ok) {
+            stepnum.textContent = "100%"; bar.style.width = "100%"; barWrap.setAttribute("aria-valuenow", 100);
+            try { if (window.fbq) fbq("track", "Schedule"); } catch(e) {}
+            var p = new URLSearchParams(); p.set("name", st.name); p.set("start", j.startTime || slotTime); p.set("program", PROGRAM);
+            setTimeout(function() { window.location.href = "/preparation-v2/?" + p.toString(); }, 350);
+            return;
+          }
+          if (j && j.error === "slot_taken") { slotTime = ""; loadSlots(true).then(function() { renderSlots("That time was just taken. Please pick another one."); }, function() { renderSlots(); }); return; }
+          renderSlots("Something went wrong while booking. Please try again, or use the booking page.");
+        }).catch(function() { renderSlots("Something went wrong while booking. Please try again."); });
       }
       back.addEventListener("click", function() { if (st.step > 0) { st.step--; render(); } });
       render();
