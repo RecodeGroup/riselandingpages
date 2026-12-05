@@ -1576,7 +1576,10 @@
       var st = { step: 0, genre: "", commit: "", name: "", phone: "", email: "" };
       var body = document.getElementById("apply-body"), back = document.getElementById("apply-back");
       var stepnum = document.getElementById("apply-stepnum"), barWrap = document.getElementById("apply-progress"), bar = barWrap.querySelector("i");
-      var PCT = [15, 40, 65, 90];
+      function qualifies() { return COMMITS.indexOf(st.commit) > -1 && COMMITS.indexOf(st.commit) < 2 && GENRES.indexOf(st.genre) > -1 && GENRES.indexOf(st.genre) < 5; }
+      function decided() { return st.commit !== "" && st.genre !== ""; }
+      function totalSteps() { return (!decided() || qualifies()) ? 4 : 3; }
+      function pct() { return Math.round(((st.step + 0.6) / totalSteps()) * 100); }
       var BOOK_API = "https://rnegaikmtgcjyyykqocp.supabase.co/functions/v1/rise-booking";
       var FALLBACK_URL = "https://book.riseartistacademy.com/widget/booking/aS4pjz9Hwf96QGdEhatG";
       var TZ = (function(){ try { return Intl.DateTimeFormat().resolvedOptions().timeZone || "Europe/Amsterdam"; } catch(e) { return "Europe/Amsterdam"; } })();
@@ -1598,7 +1601,7 @@
       }
       function render() {
         back.hidden = st.step === 0;
-        stepnum.textContent = PCT[st.step] + "%"; bar.style.width = PCT[st.step] + "%"; barWrap.setAttribute("aria-valuenow", PCT[st.step]);
+        var P = pct(); stepnum.textContent = P + "%"; bar.style.width = P + "%"; barWrap.setAttribute("aria-valuenow", P);
         if (st.step === 0) {
           body.innerHTML = choice("What is your main music genre?", "Select the genre you primarily produce or want to produce.", GENRES, "genre");
           // mobile: genre list scrolls inside the card so the form stays compact
@@ -1619,18 +1622,19 @@
         } else if (st.step === 1) {
           body.innerHTML = choice(COMMIT_T, COMMIT_Q, COMMITS, "commit");
         } else if (st.step === 2) {
-          loadSlots().catch(function(){}); // warm up the calendar while they type
+          if (qualifies()) loadSlots().catch(function(){}); // warm up the calendar while they type
           body.innerHTML = '<h2 class="apply-q">Where can we reach you?</h2><p class="apply-help">Almost there. The Rise team uses your details and answers to follow up on your application.</p>' +
             '<form class="form-step" id="apply-form"><div class="form-row">' +
             '<input type="text" name="name" placeholder="Your full name" autocomplete="name" required value="' + esc(st.name) + '">' +
             '<input type="tel" name="phone" placeholder="WhatsApp number (incl. country code)" autocomplete="tel" required value="' + esc(st.phone || (window._dialCode || "")) + '">' +
             '<input type="email" name="email" placeholder="you@example.com" autocomplete="email" required value="' + esc(st.email) + '">' +
             '<label class="apply-consent"><input type="checkbox" name="consent" required><span>I agree that Rise Artist Academy may contact me by email, phone and WhatsApp using the information I provide.</span></label>' +
-            '</div><button type="submit" class="btn-continue">Choose your call time &rarr;</button></form>';
+            '</div><button type="submit" class="btn-continue">' + (qualifies() ? 'Choose your call time &rarr;' : 'Send my application &rarr;') + '</button></form>';
           document.getElementById("apply-form").addEventListener("submit", function(e) {
             e.preventDefault();
             var fd = new FormData(e.target);
             st.name = fd.get("name"); st.phone = fd.get("phone"); st.email = fd.get("email");
+            if (!qualifies()) { renderDone(); return; }
             st.step = 3; render();
           });
           return;
@@ -1647,10 +1651,21 @@
           });
         });
       }
+      function renderDone() {
+        // Demo only: in the live site this is where the intake webhook fires. Not sent anywhere from this prototype.
+        stepnum.textContent = "100%"; bar.style.width = "100%"; barWrap.setAttribute("aria-valuenow", 100); back.hidden = true;
+        var orange = COMMITS.indexOf(st.commit) === 2 && GENRES.indexOf(st.genre) < 5;
+        body.innerHTML = '<h2 class="apply-q">Thanks, ' + esc(String(st.name).split(" ")[0]) + '</h2><p class="apply-help">' +
+          (orange ? 'We will message you on WhatsApp to see if a call makes sense for you.' : 'We received your application and will follow up by email.') + '</p>';
+      }
+      // Bookable window: the next 2 working days from now (weekend skipped), e.g. Thursday 16:00 runs to Monday 16:00
+      function cutoff() { var d = new Date(), n = 0; while (n < 2) { d = new Date(d.getTime() + 864e5); var w = d.getDay(); if (w !== 0 && w !== 6) n++; } return d.getTime(); }
+      function inWindow(sl) { var c = cutoff(), out = {}; Object.keys(sl).forEach(function(k) { var t = (sl[k] || []).filter(function(x) { return new Date(x).getTime() <= c; }); if (t.length) out[k] = t; }); return out; }
       function renderSlots(msg) {
         body.innerHTML = '<h2 class="apply-q">Pick a time for your call</h2><p class="apply-help">A free 30-minute introduction call with the Rise team. Choose what suits you.</p>' +
           '<div id="slot-ui"><div class="slot-days">' + '<div class="slot-skel" style="flex:0 0 68px"></div>'.repeat(5) + '</div><div class="slot-skel" style="height:120px"></div></div>';
-        loadSlots().then(function(sl) {
+        loadSlots().then(function(all) {
+          var sl = inWindow(all);
           var days = Object.keys(sl).sort();
           var ui = document.getElementById("slot-ui"); if (!ui) return;
           if (!days.length) { ui.innerHTML = '<p class="slot-msg">No times available right now. <a href="' + FALLBACK_URL + '" target="_blank" rel="noopener">Open the booking page</a> or we will reach out on WhatsApp.</p>'; return; }
