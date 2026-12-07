@@ -1629,7 +1629,8 @@
       function qualifies() { return COMMITS.indexOf(st.commit) > -1 && COMMITS.indexOf(st.commit) < 2 && GENRES.indexOf(st.genre) > -1 && GENRES.indexOf(st.genre) < 5; }
       function decided() { return st.commit !== "" && st.genre !== ""; }
       function totalSteps() { return (!decided() || qualifies()) ? 4 : 3; }
-      function pct() { return Math.round(((st.step + 0.6) / totalSteps()) * 100); }
+      // front-loaded progress: big jump early, smaller steps near the end (feels fast, keeps people going)
+      function pct() { var P = totalSteps() === 4 ? [30, 58, 78, 92] : [30, 62, 86]; return P[Math.min(st.step, P.length - 1)]; }
       var BOOK_API = "https://rnegaikmtgcjyyykqocp.supabase.co/functions/v1/rise-booking";
       var FALLBACK_URL = "https://book.riseartistacademy.com/widget/booking/aS4pjz9Hwf96QGdEhatG";
       var TZ = (function(){ try { return Intl.DateTimeFormat().resolvedOptions().timeZone || "Europe/Amsterdam"; } catch(e) { return "Europe/Amsterdam"; } })();
