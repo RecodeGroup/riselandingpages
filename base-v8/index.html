@@ -1252,7 +1252,7 @@
 
       <div class="v5-apply-wrap">
         <div class="apply-card" id="apply">
-          <div class="apply-top"><span>Apply for your spot</span><button type="button" class="apply-back" id="apply-back" hidden>&larr; Back</button><span class="apply-pct" id="apply-stepnum">15%</span></div>
+          <div class="apply-top"><span>Apply for your spot</span><button type="button" class="apply-back" id="apply-back" hidden>&larr; Back</button></div>
           <div class="apply-bar" id="apply-progress" role="progressbar" aria-label="Application progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="15"><i></i></div>
           <div id="apply-body"></div>
         </div>
@@ -1576,7 +1576,7 @@
       var COMMITS = ["Yes, I\u2019m ready.", "Yes, with a payment plan or more time.", "Not sure yet, let\u2019s talk.", "Not right now."];
       var st = { step: 0, genre: "", commit: "", name: "", phone: "", email: "" };
       var body = document.getElementById("apply-body"), back = document.getElementById("apply-back");
-      var stepnum = document.getElementById("apply-stepnum"), barWrap = document.getElementById("apply-progress"), bar = barWrap.querySelector("i");
+      var barWrap = document.getElementById("apply-progress"), bar = barWrap.querySelector("i");
       function qualifies() { return COMMITS.indexOf(st.commit) > -1 && COMMITS.indexOf(st.commit) < 2 && GENRES.indexOf(st.genre) > -1 && GENRES.indexOf(st.genre) < 5; }
       function decided() { return st.commit !== "" && st.genre !== ""; }
       function totalSteps() { return (!decided() || qualifies()) ? 4 : 3; }
@@ -1602,7 +1602,7 @@
       }
       function render() {
         back.hidden = st.step === 0;
-        var P = pct(); stepnum.textContent = P + "%"; bar.style.width = P + "%"; barWrap.setAttribute("aria-valuenow", P);
+        var P = pct(); bar.style.width = P + "%"; barWrap.setAttribute("aria-valuenow", P);
         if (st.step === 0) {
           body.innerHTML = choice("What is your main music genre?", "Select the genre you primarily produce or want to produce.", GENRES, "genre");
           // mobile: genre list scrolls inside the card so the form stays compact
@@ -1654,7 +1654,7 @@
       }
       function renderDone() {
         // Demo only: in the live site this is where the intake webhook fires. Not sent anywhere from this prototype.
-        stepnum.textContent = "100%"; bar.style.width = "100%"; barWrap.setAttribute("aria-valuenow", 100); back.hidden = true;
+        bar.style.width = "100%"; barWrap.setAttribute("aria-valuenow", 100); back.hidden = true;
         var orange = COMMITS.indexOf(st.commit) === 2 && GENRES.indexOf(st.genre) < 5;
         body.innerHTML = '<h2 class="apply-q">Thanks, ' + esc(String(st.name).split(" ")[0]) + '</h2><p class="apply-help">' +
           (orange ? 'We will message you on WhatsApp to see if a call makes sense for you.' : 'We received your application and will follow up by email.') + '</p>';
@@ -1706,7 +1706,7 @@
           program: PROGRAM, page: "base-v8", commitmentAck: true, startTime: slotTime, tz: TZ, website: (document.getElementById("slot-hp") || {}).value || ""
         }) }).then(function(r) { return r.json(); }).then(function(j) {
           if (j && j.ok) {
-            stepnum.textContent = "100%"; bar.style.width = "100%"; barWrap.setAttribute("aria-valuenow", 100);
+            bar.style.width = "100%"; barWrap.setAttribute("aria-valuenow", 100);
             try { if (window.fbq) fbq("track", "Schedule"); } catch(e) {}
             var p = new URLSearchParams(); p.set("name", st.name); p.set("start", j.startTime || slotTime); p.set("program", PROGRAM);
             setTimeout(function() { window.location.href = "/preparation-v2/?" + p.toString(); }, 350);
