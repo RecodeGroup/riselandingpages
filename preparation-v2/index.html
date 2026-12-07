@@ -1295,6 +1295,14 @@
     @media (max-width:900px) { .v5-hero, body .v5-hero, .pv2-hero, body .pv2-hero { padding-top:36px; } }
     .closing p { margin-bottom:1rem; }
     .closing .resched-btn { margin-top:0; }
+    /* not-confirmed notice: two centered lines, no box; NOT fades white -> orange like the title */
+    .pv-warn { display:block !important; max-width:none !important; margin:0 auto 16px !important; padding:0 !important; border:0 !important; background:none !important; text-align:center !important; color:#fff; font-size:1rem; font-weight:600; line-height:1.45; }
+    .pv-warn-l1, .pv-warn-l2 { display:block; }
+    .pv-warn-l2 { color:rgba(255,255,255,.72); font-weight:500; font-size:.92em; }
+    .pv-warn b { font-weight:800; letter-spacing:.04em; color:#fff; animation:pvNot 2.8s ease-in-out infinite; }
+    @keyframes pvNot { 0%,100% { color:#fff; } 50% { color:var(--accent); } }
+    @media (prefers-reduced-motion:reduce) { .pv-warn b { animation:none; color:var(--accent); } }
+    @media (max-width:900px) { .pv-warn { font-size:.9rem; margin-bottom:12px !important; } }
   </style>
 </head>
 <body>
@@ -1322,7 +1330,7 @@
           </div>
           <p class="cal-fallback" id="cal-fallback" hidden></p>
         </div>
-        <p class="pv-warn" role="alert"><span class="pv-warn-dot" aria-hidden="true"></span><span>Your Strategy Call is <b>NOT</b> confirmed yet. Watch the video below and complete all the steps to confirm.</span></p>
+        <p class="pv-warn" role="alert"><span class="pv-warn-l1">Your Strategy Call is <b>NOT</b> confirmed yet.</span><span class="pv-warn-l2">Watch the video below and complete all the steps to confirm.</span></p>
         <div class="pv2-video">
           <div class="v5-video-shell">
             <div class="vsl-player" id="prep-vsl-player">
