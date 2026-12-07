@@ -1281,6 +1281,7 @@
     .pv-warn-dot { flex:0 0 auto; width:8px; height:8px; margin-top:7px; border-radius:50%; background:var(--accent); box-shadow:0 0 0 0 rgba(255,104,62,.6); animation:pvWarn 1.6s infinite; }
     @keyframes pvWarn { 0% { box-shadow:0 0 0 0 rgba(255,104,62,.6); } 70% { box-shadow:0 0 0 8px rgba(255,104,62,0); } 100% { box-shadow:0 0 0 0 rgba(255,104,62,0); } }
     @media (prefers-reduced-motion:reduce) { .pv-warn-dot { animation:none; } }
+    .pv-warn b { color:var(--accent); font-weight:800; letter-spacing:.02em; }
     @media (max-width:900px) { .pv-warn { font-size:.88rem; padding:10px 14px; margin-bottom:14px; } }
     .pv-wa { margin:18px auto 0; text-align:center; font-size:.85rem; color:rgba(255,255,255,.6); display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:6px 10px; }
     .pv-wa-btn { display:inline-flex; align-items:center; gap:7px; padding:7px 13px; border-radius:999px; border:1px solid rgba(37,211,102,.45); background:rgba(37,211,102,.1); color:#fff; font-weight:600; font-size:.8rem; text-decoration:none; transition:background .2s, border-color .2s; }
@@ -1321,6 +1322,7 @@
           </div>
           <p class="cal-fallback" id="cal-fallback" hidden></p>
         </div>
+        <p class="pv-warn" role="alert"><span class="pv-warn-dot" aria-hidden="true"></span><span>Your Strategy Call is <b>NOT</b> confirmed yet. Watch the video below and complete all the steps to confirm.</span></p>
         <div class="pv2-video">
           <div class="v5-video-shell">
             <div class="vsl-player" id="prep-vsl-player">
