@@ -680,6 +680,7 @@
     .slot-tz { font-size:0.75rem; color:var(--muted); margin-top:10px; }
     .slot-msg { font-size:0.85rem; color:var(--muted); padding:18px 0; text-align:center; }
     .slot-msg a { color:var(--accent); }
+    .slot-ack { margin-top:16px; }
     .slot-err { font-size:0.82rem; color:#ff8a7a; margin-top:10px; }
     .slot-skel { height:58px; border-radius:12px; background:linear-gradient(90deg, rgba(255,255,255,0.04), rgba(255,255,255,0.08), rgba(255,255,255,0.04)); background-size:200% 100%; animation:slotSk 1.2s infinite linear; }
     @keyframes slotSk { to { background-position:-200% 0; } }
@@ -1266,7 +1267,7 @@
 
       <div class="v5-apply-wrap">
         <div class="apply-card" id="apply">
-          <div class="apply-top"><span>Apply for your spot</span><button type="button" class="apply-back" id="apply-back" hidden>&larr; Back</button><span class="apply-pct" id="apply-stepnum">15%</span></div>
+          <div class="apply-top"><span>Apply for your spot</span><button type="button" class="apply-back" id="apply-back" hidden>&larr; Back</button></div>
           <div class="apply-bar" id="apply-progress" role="progressbar" aria-label="Application progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="15"><i></i></div>
           <div id="apply-body"></div>
         </div>
@@ -1624,7 +1625,7 @@
       var COMMITS = ["Yes, I\u2019m ready.", "Yes, with a payment plan or more time.", "Not sure yet, let\u2019s talk.", "Not right now."];
       var st = { step: 0, genre: "", commit: "", name: "", phone: "", email: "" };
       var body = document.getElementById("apply-body"), back = document.getElementById("apply-back");
-      var stepnum = document.getElementById("apply-stepnum"), barWrap = document.getElementById("apply-progress"), bar = barWrap.querySelector("i");
+      var barWrap = document.getElementById("apply-progress"), bar = barWrap.querySelector("i");
       function qualifies() { return COMMITS.indexOf(st.commit) > -1 && COMMITS.indexOf(st.commit) < 2 && GENRES.indexOf(st.genre) > -1 && GENRES.indexOf(st.genre) < 5; }
       function decided() { return st.commit !== "" && st.genre !== ""; }
       function totalSteps() { return (!decided() || qualifies()) ? 4 : 3; }
@@ -1632,7 +1633,7 @@
       var BOOK_API = "https://rnegaikmtgcjyyykqocp.supabase.co/functions/v1/rise-booking";
       var FALLBACK_URL = "https://book.riseartistacademy.com/widget/booking/aS4pjz9Hwf96QGdEhatG";
       var TZ = (function(){ try { return Intl.DateTimeFormat().resolvedOptions().timeZone || "Europe/Amsterdam"; } catch(e) { return "Europe/Amsterdam"; } })();
-      var slotsP = null, slots = null, slotDay = "", slotTime = "";
+      var slotsP = null, slots = null, slotDay = "", slotTime = "", slotAck = false;
       function loadSlots(force) {
         if (slotsP && !force) return slotsP;
         slotsP = fetch(BOOK_API + "?tz=" + encodeURIComponent(TZ)).then(function(r) { return r.json(); }).then(function(j) {
@@ -1650,7 +1651,7 @@
       }
       function render() {
         back.hidden = st.step === 0;
-        var P = pct(); stepnum.textContent = P + "%"; bar.style.width = P + "%"; barWrap.setAttribute("aria-valuenow", P);
+        var P = pct(); bar.style.width = P + "%"; barWrap.setAttribute("aria-valuenow", P);
         if (st.step === 0) {
           body.innerHTML = choice("What is your main music genre?", "Select the genre you primarily produce or want to produce.", GENRES, "genre");
           // mobile: genre list scrolls inside the card so the form stays compact
@@ -1702,7 +1703,7 @@
       }
       function renderDone() {
         // Demo only: in the live site this is where the intake webhook fires. Not sent anywhere from this prototype.
-        stepnum.textContent = "100%"; bar.style.width = "100%"; barWrap.setAttribute("aria-valuenow", 100); back.hidden = true;
+        bar.style.width = "100%"; barWrap.setAttribute("aria-valuenow", 100); back.hidden = true;
         var orange = COMMITS.indexOf(st.commit) === 2 && GENRES.indexOf(st.genre) < 5;
         body.innerHTML = '<h2 class="apply-q">Thanks, ' + esc(String(st.name).split(" ")[0]) + '</h2><p class="apply-help">' +
           (orange ? 'We will message you on WhatsApp to see if a call makes sense for you.' : 'We received your application and will follow up by email.') + '</p>';
@@ -1730,10 +1731,15 @@
           ui.innerHTML = '<div class="slot-days">' + dayBtns + '</div><div class="slot-times">' + times + '</div>' +
             '<p class="slot-tz">Times shown in your timezone (' + esc(TZ.replace(/_/g, " ")) + ')</p>' + (msg ? '<p class="slot-err">' + esc(msg) + '</p>' : '') +
             '<input type="text" name="website" id="slot-hp" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">' +
-            '<button type="button" class="btn-continue" id="slot-book"' + (slotTime ? '' : ' disabled') + '>' + (slotTime ? 'Book my call &rarr;' : 'Select a time') + '</button>';
+            '<label class="apply-consent slot-ack"><input type="checkbox" id="slot-ack"' + (slotAck ? ' checked' : '') + '><span>I understand that Rise Artist Academy offers premium programs that require commitment, and I am genuinely interested in investing in my development as an artist.</span></label>' +
+            '<button type="button" class="btn-continue" id="slot-book"' + (slotTime && slotAck ? '' : ' disabled') + '>' + (!slotTime ? 'Select a time' : (slotAck ? 'Book my call &rarr;' : 'Tick the box to book')) + '</button>';
           var on = ui.querySelector(".slot-day.on"); if (on && on.scrollIntoView) on.parentNode.scrollLeft = on.offsetLeft - on.parentNode.offsetLeft - 8;
           ui.querySelectorAll(".slot-day").forEach(function(b) { b.addEventListener("click", function() { slotDay = b.getAttribute("data-d"); slotTime = ""; renderSlots(); }); });
           ui.querySelectorAll(".slot-time").forEach(function(b) { b.addEventListener("click", function() { slotTime = b.getAttribute("data-t"); renderSlots(); }); });
+          document.getElementById("slot-ack").addEventListener("change", function(e) {
+            slotAck = e.target.checked; var bb = document.getElementById("slot-book");
+            bb.disabled = !(slotTime && slotAck); bb.innerHTML = !slotTime ? "Select a time" : (slotAck ? "Book my call &rarr;" : "Tick the box to book");
+          });
           document.getElementById("slot-book").addEventListener("click", book);
         }).catch(function() {
           var ui = document.getElementById("slot-ui");
@@ -1742,14 +1748,14 @@
         });
       }
       function book() {
-        var btn = document.getElementById("slot-book"); if (!slotTime || !btn) return;
+        var btn = document.getElementById("slot-book"); if (!slotTime || !slotAck || !btn) return;
         btn.disabled = true; btn.innerHTML = "Booking your call&hellip;";
         fetch(BOOK_API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({
           action: "book", name: st.name, email: st.email, phone: st.phone, genre: st.genre, commit: st.commit,
-          program: PROGRAM, page: "core-v8_b", startTime: slotTime, tz: TZ, website: (document.getElementById("slot-hp") || {}).value || ""
+          program: PROGRAM, page: "core-v8_b", commitmentAck: true, startTime: slotTime, tz: TZ, website: (document.getElementById("slot-hp") || {}).value || ""
         }) }).then(function(r) { return r.json(); }).then(function(j) {
           if (j && j.ok) {
-            stepnum.textContent = "100%"; bar.style.width = "100%"; barWrap.setAttribute("aria-valuenow", 100);
+            bar.style.width = "100%"; barWrap.setAttribute("aria-valuenow", 100);
             try { if (window.fbq) fbq("track", "Schedule"); } catch(e) {}
             var p = new URLSearchParams(); p.set("name", st.name); p.set("start", j.startTime || slotTime); p.set("program", PROGRAM);
             setTimeout(function() { window.location.href = "/preparation-v2/?" + p.toString(); }, 350);
