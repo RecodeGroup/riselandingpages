@@ -1303,6 +1303,9 @@
     @keyframes pvNot { 0%,100% { color:#fff; } 50% { color:var(--accent); } }
     @media (prefers-reduced-motion:reduce) { .pv-warn b { animation:none; color:var(--accent); } }
     @media (max-width:900px) { .pv-warn { font-size:.9rem; margin-bottom:12px !important; } }
+    /* subtle box like 'Confirm your spot', a touch softer orange */
+    .pv-warn { max-width:560px !important; padding:14px 20px !important; border:1px solid rgba(255,104,62,.16) !important; border-radius:16px; background:rgba(255,104,62,.025) !important; backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); }
+    @media (max-width:900px) { .pv-warn { padding:12px 14px !important; } }
   </style>
 </head>
 <body>
