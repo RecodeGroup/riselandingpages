@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>v2 · RISE &mdash; Your call is booked</title>
+  <title>v2 · RISE &mdash; You're almost there</title>
   <meta name="robots" content="noindex, nofollow">
   <style>
     /* ════════════════════════════════════════════════
@@ -1277,6 +1277,11 @@
     .pv-cal-btn svg { color:var(--accent); opacity:.9; }
     .pv-cal-btn:hover { background:rgba(255,255,255,.08) !important; color:#fff !important; }
     .pv-when-sub { margin-bottom:12px; }
+    .pv-warn { display:flex; align-items:flex-start; justify-content:center; gap:10px; max-width:620px; margin:0 auto 18px; padding:12px 16px; border-radius:12px; border:1px solid rgba(255,104,62,.45); background:rgba(255,104,62,.1); color:#fff; font-size:.95rem; font-weight:600; line-height:1.45; text-align:left; }
+    .pv-warn-dot { flex:0 0 auto; width:8px; height:8px; margin-top:7px; border-radius:50%; background:var(--accent); box-shadow:0 0 0 0 rgba(255,104,62,.6); animation:pvWarn 1.6s infinite; }
+    @keyframes pvWarn { 0% { box-shadow:0 0 0 0 rgba(255,104,62,.6); } 70% { box-shadow:0 0 0 8px rgba(255,104,62,0); } 100% { box-shadow:0 0 0 0 rgba(255,104,62,0); } }
+    @media (prefers-reduced-motion:reduce) { .pv-warn-dot { animation:none; } }
+    @media (max-width:900px) { .pv-warn { font-size:.88rem; padding:10px 14px; margin-bottom:14px; } }
     .pv-wa { margin:18px auto 0; text-align:center; font-size:.85rem; color:rgba(255,255,255,.6); display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:6px 10px; }
     .pv-wa-btn { display:inline-flex; align-items:center; gap:7px; padding:7px 13px; border-radius:999px; border:1px solid rgba(37,211,102,.45); background:rgba(37,211,102,.1); color:#fff; font-weight:600; font-size:.8rem; text-decoration:none; transition:background .2s, border-color .2s; }
     .pv-wa-btn svg { color:#25D366; }
@@ -1305,7 +1310,7 @@
     <div class="v5-photo"></div><div class="v5-grid-bg"></div><div class="v5-spot"></div>
     <div class="v5-wrap">
       <div class="pv2-inner">
-        <h1 id="hero-h">Your call is <span class="v5-grad">booked!</span></h1>
+        <h1 id="hero-h">You're <span class="v5-grad">almost there</span></h1>
         <div class="pv-when" id="appt-when-wrap">
           <p class="pv-when-line">You've booked your call for <b id="appt-when">[date] at [time]</b>.</p>
           <p class="pv-when-sub">Add it to your calendar so you don't miss it.</p>
@@ -1316,6 +1321,7 @@
           </div>
           <p class="cal-fallback" id="cal-fallback" hidden></p>
         </div>
+        <p class="pv-warn" role="note"><span class="pv-warn-dot" aria-hidden="true"></span>Your call is not confirmed yet. Confirm the email or WhatsApp message, otherwise we'll have to cancel it.</p>
         <div class="pv2-video">
           <div class="v5-video-shell">
             <div class="vsl-player" id="prep-vsl-player">
@@ -1657,7 +1663,7 @@
       var name = clean(q.get('name')).trim().split(/\s+/)[0];
       var waFix = document.getElementById('wa-fix-btn');
       if (waFix && q.get('name')) waFix.href = 'https://wa.me/31687539506?text=' + encodeURIComponent('Hi Rise, this is ' + clean(q.get('name')).trim() + '. I just booked my call but entered the wrong phone number. This is my correct WhatsApp number.');
-      if (name) document.getElementById('hero-h').textContent = name.charAt(0).toUpperCase() + name.slice(1) + ', your call is booked!';
+      if (name) document.getElementById('hero-h').innerHTML = name.charAt(0).toUpperCase() + name.slice(1) + ', you\'re <span class="v5-grad">almost there</span>';
 
       var start = null, label = '';
       if (q.get('start')) { var d = new Date(q.get('start')); if (!isNaN(d)) start = d; }
