@@ -1253,8 +1253,21 @@
     .hp4-path:hover .hp4-path-btn, .hp4-path--core .hp4-path-btn { background:var(--accent); border-color:var(--accent); color:#0a0a0a; }
     .v9-card-guar { display:flex; align-items:center; gap:7px; font-size:.84rem; font-weight:600; color:rgba(255,255,255,.85); margin:-2px 0 12px; }
     .v9-card-guar svg { color:var(--accent); flex:0 0 auto; }
-    .ac-method-group { margin-top:2.5rem; }
-    .ac-method-group:first-of-type { margin-top:0; }
+    .ac-method-row { display:flex; align-items:stretch; gap:0; max-width:1240px; margin:0 auto; }
+    .ac-method-group { flex:1; min-width:0; }
+    .ac-method-group .lp-grid { max-width:none; }
+    .ac-method-group .lp-step { padding:20px 14px; }
+    .ac-method-group .lp-connector { width:18px; }
+    .ac-method-label { border-bottom:2px solid rgba(255,104,62,.35); padding-bottom:10px; }
+    .ac-method-group--core .ac-method-label { border-bottom-color:var(--accent); }
+    .ac-bridge { flex:0 0 46px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; padding-top:44px; color:var(--accent); font-size:.62rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; }
+    .ac-bridge svg { width:22px; height:22px; }
+    .ac-method-wide { max-width:1240px !important; }
+    @media (max-width:900px) {
+      .ac-method-row { flex-direction:column; }
+      .ac-bridge { flex:none; flex-direction:row; padding:18px 0; }
+      .ac-bridge svg { transform:rotate(90deg); }
+    }
     .ac-method-label { display:flex; align-items:center; justify-content:center; gap:10px; margin:0 0 1.25rem; font-size:.78rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); }
     .ac-method-label b { color:#fff; letter-spacing:.12em; }
     .ac-method-label span { padding:3px 10px; border-radius:99px; border:1px solid rgba(255,104,62,.45); color:var(--accent); font-size:.68rem; }
@@ -1472,10 +1485,11 @@
        The method: Anatomy of Sound + Industry Code
        ══════════════════════════════════════════════ -->
 <section style="padding:5rem 20px;">
-  <div style="max-width:1000px;margin:0 auto;">
+  <div class="ac-method-wide" style="max-width:1000px;margin:0 auto;">
     <div style="font-size:0.7rem;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--accent);margin-bottom:14px;text-align:center;">The method</div>
     <h2 style="font-size:clamp(1.6rem,3.5vw,2.4rem);font-weight:700;letter-spacing:-0.02em;text-align:center;margin-bottom:0.75rem;">The Anatomy of Sound &amp; The Industry&nbsp;Code.</h2>
     <p style="text-align:center;color:var(--muted);max-width:58ch;margin:0 auto 3rem;font-size:0.95rem;">First you learn to finish your music. Then you build the career around it. Each path follows its own three-phase method, and you start where you are now.</p>
+    <div class="ac-method-row">
     <div class="ac-method-group">
       <div class="ac-method-label"><span>Base</span><b>The Anatomy of Sound</b></div>
     <div class="lp-grid">
@@ -1501,29 +1515,31 @@
       </div>
     </div>
     </div>
-    <div class="ac-method-group">
+    <div class="ac-bridge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>then</div>
+    <div class="ac-method-group ac-method-group--core">
       <div class="ac-method-label"><span>Core</span><b>The Industry Code</b></div>
     <div class="lp-grid">
       <div class="lp-step">
         <div style="width:40px;height:40px;margin:0 auto 10px;border-radius:10px;background:rgba(255,104,62,0.1);display:flex;align-items:center;justify-content:center;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M2 12.0001L11.6422 16.8212C11.7734 16.8868 11.839 16.9196 11.9078 16.9325C11.9687 16.9439 12.0313 16.9439 12.0922 16.9325C12.161 16.9196 12.2266 16.8868 12.3578 16.8212L22 12.0001M2 17.0001L11.6422 21.8212C11.7734 21.8868 11.839 21.9196 11.9078 21.9325C11.9687 21.9439 12.0313 21.9439 12.0922 21.9325C12.161 21.9196 12.2266 21.8868 12.3578 21.8212L22 17.0001M2 7.00006L11.6422 2.17895C11.7734 2.11336 11.839 2.08056 11.9078 2.06766C11.9687 2.05622 12.0313 2.05622 12.0922 2.06766C12.161 2.08056 12.2266 2.11336 12.3578 2.17895L22 7.00006L12.3578 11.8212C12.2266 11.8868 12.161 11.9196 12.0922 11.9325C12.0313 11.9439 11.9687 11.9439 11.9078 11.9325C11.839 11.9196 11.7734 11.8868 11.6422 11.8212L2 7.00006Z" stroke="#ff683e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-        <span style="font-size:0.65rem;font-weight:700;color:var(--accent);letter-spacing:0.1em;display:block;margin-bottom:8px;">PHASE 1</span>
+        <span style="font-size:0.65rem;font-weight:700;color:var(--accent);letter-spacing:0.1em;display:block;margin-bottom:8px;">PHASE 4</span>
         <span style="font-size:1rem;font-weight:700;display:block;margin-bottom:10px;">Your sound and story</span>
         <p style="color:var(--muted);font-size:0.85rem;line-height:1.55;">Define your sound, your positioning and the line-ups you fit.</p>
       </div>
       <div class="lp-connector"></div>
       <div class="lp-step">
         <div style="width:40px;height:40px;margin:0 auto 10px;border-radius:10px;background:rgba(255,104,62,0.1);display:flex;align-items:center;justify-content:center;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M21 18V12C21 7.02944 16.9706 3 12 3C7.02944 3 3 7.02944 3 12V18M5.5 21C4.11929 21 3 19.8807 3 18.5V16.5C3 15.1193 4.11929 14 5.5 14C6.88071 14 8 15.1193 8 16.5V18.5C8 19.8807 6.88071 21 5.5 21ZM18.5 21C17.1193 21 16 19.8807 16 18.5V16.5C16 15.1193 17.1193 14 18.5 14C19.8807 14 21 15.1193 21 16.5V18.5C21 19.8807 19.8807 21 18.5 21Z" stroke="#ff683e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-        <span style="font-size:0.65rem;font-weight:700;color:var(--accent);letter-spacing:0.1em;display:block;margin-bottom:8px;">PHASE 2</span>
+        <span style="font-size:0.65rem;font-weight:700;color:var(--accent);letter-spacing:0.1em;display:block;margin-bottom:8px;">PHASE 5</span>
         <span style="font-size:1rem;font-weight:700;display:block;margin-bottom:10px;">Your artist profile</span>
         <p style="color:var(--muted);font-size:0.85rem;line-height:1.55;">Build your photos, bio, socials, your three strongest tracks and a mix that shows how you play.</p>
       </div>
       <div class="lp-connector"></div>
       <div class="lp-step">
         <div style="width:40px;height:40px;margin:0 auto 10px;border-radius:10px;background:rgba(255,104,62,0.1);display:flex;align-items:center;justify-content:center;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M9 18V6.35537C9 5.87383 9 5.63306 9.0876 5.43778C9.16482 5.26565 9.28917 5.11887 9.44627 5.0144C9.62449 4.89588 9.86198 4.8563 10.337 4.77714L19.137 3.31047C19.7779 3.20364 20.0984 3.15023 20.3482 3.243C20.5674 3.32441 20.7511 3.48005 20.8674 3.68286C21 3.91398 21 4.23889 21 4.8887V16M9 18C9 19.6568 7.65685 21 6 21C4.34315 21 3 19.6568 3 18C3 16.3431 4.34315 15 6 15C7.65685 15 9 16.3431 9 18ZM21 16C21 17.6568 19.6569 19 18 19C16.3431 19 15 17.6568 15 16C15 14.3431 16.3431 13 18 13C19.6569 13 21 14.3431 21 16Z" stroke="#ff683e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-        <span style="font-size:0.65rem;font-weight:700;color:var(--accent);letter-spacing:0.1em;display:block;margin-bottom:8px;">PHASE 3</span>
+        <span style="font-size:0.65rem;font-weight:700;color:var(--accent);letter-spacing:0.1em;display:block;margin-bottom:8px;">PHASE 6</span>
         <span style="font-size:1rem;font-weight:700;display:block;margin-bottom:10px;">Getting booked</span>
         <p style="color:var(--muted);font-size:0.85rem;line-height:1.55;">Find the right promoters, venues and festivals, build your press kit, and write personal outreach and follow-ups with feedback from Rise.</p>
       </div>
+    </div>
     </div>
     </div>
     <div class="v5-mid-cta">
