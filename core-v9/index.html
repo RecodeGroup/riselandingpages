@@ -1209,6 +1209,15 @@
     @keyframes v9SoundPulse { 0%,100% { transform:translate(-50%,-50%) scale(1); } 50% { transform:translate(-50%,-50%) scale(1.06); } }
     @media (prefers-reduced-motion: reduce) { .vsl-sound-badge { animation:none; } }
     .v9-disclaimer { max-width:760px; margin:14px auto 0; font-size:.72rem; line-height:1.55; color:rgba(255,255,255,.38); text-align:center; }
+    /* v9: mobile hero order: headline, checks, lead line, video, stars + quote, form */
+    @media (max-width:900px) {
+      .v5-hero .v5-lead { display:block !important; order:3 !important; margin:16px 0 0 !important; }
+      .v5-hero .v5-media { order:4 !important; margin:16px 0 0 !important; }
+      .v5-hero .v6-proof { order:5 !important; margin:16px 0 0 !important; }
+      .v5-hero .v5-apply-wrap { order:6 !important; }
+      .v5-hero .v5-stats { order:7 !important; }
+      .v5-hero .v5-stat-note { order:8 !important; }
+    }
   </style>
 </head>
 <body class="has-urgency-bar">
