@@ -1267,6 +1267,15 @@
     }
     @media (max-width:560px) { .w9-grid { grid-template-columns:1fr; } }
     @media (max-width:900px) { .v5-hero .w9-facts { order:3; margin:14px 0 0; } }
+    .w9-thumb { position:relative; display:block; width:100%; padding:0; border:1px solid rgba(255,104,62,.35); border-radius:16px; overflow:hidden; background:#000; cursor:pointer; aspect-ratio:16/9; box-shadow:0 20px 60px rgba(0,0,0,.5); }
+    .w9-thumb img { width:100%; height:100%; object-fit:cover; display:block; opacity:.78; transition:opacity .25s, transform .4s; }
+    .w9-thumb:hover img { opacity:.9; transform:scale(1.02); }
+    .w9-thumb-play { position:absolute; left:50%; top:50%; width:84px; height:84px; transform:translate(-50%,-50%); transition:transform .25s; }
+    .w9-thumb:hover .w9-thumb-play { transform:translate(-50%,-50%) scale(1.08); }
+    .w9-thumb-play svg { width:100%; height:100%; }
+    .w9-thumb-lock { position:absolute; left:50%; bottom:16px; transform:translateX(-50%); display:inline-flex; align-items:center; gap:7px; white-space:nowrap; padding:7px 14px; border-radius:999px; font-size:.8rem; font-weight:600; color:#fff; background:rgba(10,10,10,.72); backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); }
+    .w9-thumb:focus-visible { outline:2px solid #ff683e; outline-offset:3px; }
+    @media (max-width:560px) { .w9-thumb-play { width:64px; height:64px; } .w9-thumb-lock { font-size:.72rem; bottom:10px; } }
   </style>
 </head>
 <body class="has-urgency-bar">
@@ -1302,23 +1311,12 @@
           </div>
         </div>
         <div class="v5-media">
-          <div class="v5-video-shell">
-            <div class="vsl-player" id="core-vsl-player">
-              <video id="core-vsl-video" playsinline webkit-playsinline disablepictureinpicture controlslist="nofullscreen nodownload noremoteplayback" preload="metadata" poster="../assets/vsl/webinar-poster.jpg">
-                <source src="../assets/vsl/Webinar%20Forefront%20VSL_Tessel_V2.mp4" type="video/mp4">
-              </video>
-              <div class="vsl-sound-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="m22 9-6 6"/><path d="m16 9 6 6"/></svg><span>Tap for sound</span></div>
-              <div class="vsl-play-overlay" id="core-vsl-overlay">
-                <svg viewBox="0 0 80 80" fill="none"><circle cx="40" cy="40" r="38" fill="rgba(255,104,62,0.9)"/><polygon points="32,24 60,40 32,56" fill="#0a0a0a"/></svg>
-              </div>
-              <div class="vsl-progress-wrap"><div class="vsl-progress-bar" id="core-vsl-progress"></div></div>
-              <div class="vsl-controls" id="core-vsl-controls">
-                <button type="button" class="vsl-ctrl vsl-back" data-act="back" aria-label="Rewind 10 seconds"><svg viewBox="0 0 24 24" fill="none"><path d="M12 4.5a7.5 7.5 0 1 1-7.5 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M12 1.5 8.5 4.5 12 7.5z" fill="currentColor"/><text x="12" y="15.4" text-anchor="middle" font-size="8.5" font-weight="700" font-family="inherit" fill="currentColor">10</text></svg></button>
-                <div class="vsl-ctrl vsl-vol" aria-label="Volume"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg><input type="range" id="core-vsl-vol" min="0" max="1" step="0.05" value="1" aria-label="Volume"></div>
-              </div>
-            </div>
-          </div>
-          <div class="v5-video-cap"><span class="v5-live"><b class="v5-glow">Preview:</b>&nbsp;A look inside the training</span></div>
+          <button type="button" class="w9-thumb" onclick="return goApply(true)" aria-label="Watch the free training: fill in your details first">
+            <img src="../assets/vsl/webinar-poster.jpg" alt="" width="1280" height="720">
+            <span class="w9-thumb-play"><svg viewBox="0 0 80 80" fill="none" aria-hidden="true"><circle cx="40" cy="40" r="38" fill="rgba(255,104,62,0.92)"/><polygon points="32,24 60,40 32,56" fill="#0a0a0a"/></svg></span>
+            <span class="w9-thumb-lock"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Fill in your details below to watch</span>
+          </button>
+          <div class="v5-video-cap"><span class="v5-live"><b class="v5-glow">Free training:</b>&nbsp;get instant access below</span></div>
         </div>
       </div>
 
@@ -1629,9 +1627,10 @@
     })();
 
     // All "Apply" buttons scroll back to the form
-    function goApply() {
+    function goApply(focus) {
       var el = document.getElementById("apply");
       if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+      if (focus === true) setTimeout(function() { var f = document.querySelector('#optin-form [name="name"]'); if (f) f.focus({ preventScroll: true }); }, 450);
       return false;
     }
 

@@ -1268,6 +1268,15 @@
     }
     @media (max-width:560px) { .w9-grid { grid-template-columns:1fr; } }
     @media (max-width:900px) { .v5-hero .w9-facts { order:3; margin:14px 0 0; } }
+    .w9-thumb { position:relative; display:block; width:100%; padding:0; border:1px solid rgba(255,104,62,.35); border-radius:16px; overflow:hidden; background:#000; cursor:pointer; aspect-ratio:16/9; box-shadow:0 20px 60px rgba(0,0,0,.5); }
+    .w9-thumb img { width:100%; height:100%; object-fit:cover; display:block; opacity:.78; transition:opacity .25s, transform .4s; }
+    .w9-thumb:hover img { opacity:.9; transform:scale(1.02); }
+    .w9-thumb-play { position:absolute; left:50%; top:50%; width:84px; height:84px; transform:translate(-50%,-50%); transition:transform .25s; }
+    .w9-thumb:hover .w9-thumb-play { transform:translate(-50%,-50%) scale(1.08); }
+    .w9-thumb-play svg { width:100%; height:100%; }
+    .w9-thumb-lock { position:absolute; left:50%; bottom:16px; transform:translateX(-50%); display:inline-flex; align-items:center; gap:7px; white-space:nowrap; padding:7px 14px; border-radius:999px; font-size:.8rem; font-weight:600; color:#fff; background:rgba(10,10,10,.72); backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); }
+    .w9-thumb:focus-visible { outline:2px solid #ff683e; outline-offset:3px; }
+    @media (max-width:560px) { .w9-thumb-play { width:64px; height:64px; } .w9-thumb-lock { font-size:.72rem; bottom:10px; } }
   </style>
 </head>
 <body class="has-urgency-bar">
