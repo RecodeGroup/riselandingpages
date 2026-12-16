@@ -1230,6 +1230,34 @@
     /* academy v9: 12-month goal textarea */
     .apply-card .form-step textarea { width:100%; min-height:110px; resize:vertical; background:rgba(255,255,255,0.03); border:1px solid var(--line); color:var(--fg); padding:14px 16px; border-radius:8px; font:inherit; font-size:0.92rem; line-height:1.5; outline:none; transition:border-color .2s; }
     .apply-card .form-step textarea:focus { border-color:var(--accent); }
+    /* academy v9: sections from the homepage */
+    .hp4-why-grid { display:grid; grid-template-columns:1.1fr 1fr; gap:56px; align-items:center; max-width:1000px; margin:0 auto; }
+    .hp4-why-img { width:100%; border-radius:16px; aspect-ratio:4/3; object-fit:cover; }
+    @media (max-width:800px) { .hp4-why-grid { grid-template-columns:1fr; gap:28px; } }
+    .hp4-paths-sub { text-align:center; color:var(--muted); max-width:52ch; margin:0 auto 2.5rem; font-size:.95rem; }
+    .hp4-path-grid { display:grid; grid-template-columns:1fr 1fr; gap:22px; max-width:960px; margin:0 auto; }
+    @media (max-width:800px) { .hp4-path-grid { grid-template-columns:1fr; } }
+    .hp4-path { display:flex; flex-direction:column; border:1px solid var(--line-strong); border-radius:18px; overflow:hidden; background:rgba(255,255,255,.025); color:var(--fg); text-decoration:none; text-align:left; transition:border-color .25s, transform .25s; }
+    .hp4-path:hover { border-color:rgba(255,104,62,.55); transform:translateY(-2px); }
+    .hp4-path-img { position:relative; aspect-ratio:16/9; background-size:cover; background-position:center 30%; }
+    .hp4-path-img::after { content:""; position:absolute; inset:0; background:linear-gradient(180deg,rgba(15,15,15,0) 40%,rgba(15,15,15,.85)); }
+    .hp4-path-tag { position:absolute; left:18px; bottom:14px; z-index:1; font-size:.72rem; font-weight:800; letter-spacing:.16em; text-transform:uppercase; padding:5px 12px; border-radius:99px; background:rgba(15,15,15,.7); border:1px solid rgba(255,255,255,.2); }
+    .hp4-path-body { padding:22px 24px 24px; display:flex; flex-direction:column; flex:1; }
+    .hp4-path-for { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; font-size:.74rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); margin-bottom:8px; }
+    .hp4-path h3 { font-size:1.45rem; line-height:1.2; letter-spacing:-.02em; margin:0 0 10px; }
+    .hp4-path p { color:var(--muted); font-size:.92rem; line-height:1.6; margin:0 0 14px; }
+    .hp4-path ul { list-style:none; padding:0; margin:0 0 20px; display:grid; gap:8px; }
+    .hp4-path li { display:flex; align-items:center; gap:9px; font-size:.9rem; }
+    .hp4-path-btn { margin-top:auto; display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:13px 18px; border-radius:10px; border:1px solid var(--line-strong); font-weight:700; font-size:.92rem; transition:background .2s, border-color .2s, color .2s; }
+    .hp4-path-btn svg { width:16px; height:16px; }
+    .hp4-path:hover .hp4-path-btn, .hp4-path--core .hp4-path-btn { background:var(--accent); border-color:var(--accent); color:#0a0a0a; }
+    .v9-card-guar { display:flex; align-items:center; gap:7px; font-size:.84rem; font-weight:600; color:rgba(255,255,255,.85); margin:-2px 0 12px; }
+    .v9-card-guar svg { color:var(--accent); flex:0 0 auto; }
+    .ac-method-group { margin-top:2.5rem; }
+    .ac-method-group:first-of-type { margin-top:0; }
+    .ac-method-label { display:flex; align-items:center; justify-content:center; gap:10px; margin:0 0 1.25rem; font-size:.78rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); }
+    .ac-method-label b { color:#fff; letter-spacing:.12em; }
+    .ac-method-label span { padding:3px 10px; border-radius:99px; border:1px solid rgba(255,104,62,.45); color:var(--accent); font-size:.68rem; }
 
     /* ── webinar v9 ── */
     .w9-pill { display:inline-flex; align-items:center; gap:8px; margin-top:14px; padding:7px 14px; border-radius:999px; font-size:.82rem; font-weight:600; letter-spacing:0; text-transform:none; color:#ffd9cc; background:rgba(255,104,62,.1); border:1px solid rgba(255,104,62,.32); }
@@ -1371,15 +1399,15 @@
 
   
 
-  <section class="section" id="who-core" style="text-align:center;">
-    <div class="section-inner">
-      <div class="section-eyebrow">Who this is for</div>
-      <h2 class="section-heading">For producers who want to finish their tracks and get&nbsp;booked.</h2>
-      <ul class="fit-list">
-        <li>You already finish full tracks on your own, from intro to outro, at a level you could release.</li>
-        <li>You're looking for more gigs, a bigger network, a stronger brand and a community that helps you move forward.</li>
-        <li>You want direct feedback, someone who keeps you moving and a group of like-minded producers and DJs.</li>
-      </ul>
+  <section class="section hp4-why" id="why-rise">
+    <div class="section-inner hp4-why-grid">
+      <div>
+        <div class="section-eyebrow">The idea</div>
+        <h2 class="section-heading">Talent was never the missing&nbsp;piece.</h2>
+        <p class="section-body">You've got the drive. What's missing is a system. Most producers stall because they figure it all out alone, one tutorial after the next, with tracks left half-finished. Rise replaces that with coaching, direct feedback and a structure that keeps you moving.</p>
+        <p class="section-body" style="margin-top:14px;">Wherever you are now, we combine structure, accountability and coaching to turn your talent into lasting progress.</p>
+      </div>
+      <img src="../assets/photos/Aug/aug_04.JPG" alt="Rise Academy session" class="hp4-why-img" loading="lazy">
     </div>
   </section>
 
@@ -1405,46 +1433,76 @@
     </div>
   </div>
 
-  <section class="section what-you-get" id="program">
+
+
+  <section class="section hp4-paths" id="paths">
     <div class="section-inner">
-      <div class="section-eyebrow">What you get</div>
-      <h2 class="section-heading">What a year in Core&nbsp;includes.</h2>
-      <p class="section-body" style="margin-bottom:2rem;">12 months &middot; two group check-ins a week &middot; selection before you're in</p>
-      <div class="feature-grid">
-        <div class="feature-card">
-          <h3>Two check-ins a week</h3>
-          <p>Group check-ins on your plan: are you on track, what worked, and what you do next.</p>
-        </div>
-        <div class="feature-card">
-          <h3>Feedback on your career</h3>
-          <p>Direct feedback on your tracks, releases and outreach, so you learn how to get booked.</p>
-        </div>
-        <div class="feature-card">
-          <h3>Community</h3>
-          <p>Artists working towards the same goal, who push each other and end up on each other's line-ups.</p>
-        </div>
-        <div class="feature-card">
-          <h3>Masterclasses and events</h3>
-          <p>Masterclasses, events and writing camps, including sessions with labels and agencies.</p>
-        </div>
+      <div class="section-eyebrow" style="text-align:center;">Choose your path</div>
+      <h2 class="section-heading" style="text-align:center;">Two ways to&nbsp;start.</h2>
+      <p class="hp4-paths-sub">Pick the one that fits where you are right now. Not sure? On your free call we decide together which one suits you.</p>
+      <div class="hp4-path-grid">
+        <a class="hp4-path" href="#apply" onclick="return goApply(true)">
+          <div class="hp4-path-img" style="background-image:url('../assets/Pages/Base/hero-v5.jpg')"><span class="hp4-path-tag">Base</span></div>
+          <div class="hp4-path-body">
+            <div class="hp4-path-for">For producers who want to finish tracks</div>
+            <h3>Your first <span class="v5-grad">label release</span> in 90&nbsp;days.</h3>
+            <div class="v9-card-guar"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>Or we keep helping you for free until you do.</div>
+            <p>Turn your loops into finished, release-ready tracks. Production, mixing and the fundamentals, with weekly coaching.</p>
+            <ul><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ff683e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>One live session a week</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ff683e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Feedback on your tracks</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ff683e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Music fundamentals</span></li></ul>
+            <span class="hp4-path-btn">Book your free call <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+          </div>
+        </a>
+        <a class="hp4-path hp4-path--core" href="#apply" onclick="return goApply(true)">
+          <div class="hp4-path-img" style="background-image:url('../assets/photos/photo-12.jpg');background-position:center 45%"><span class="hp4-path-tag">Core</span></div>
+          <div class="hp4-path-body">
+            <div class="hp4-path-for">For producers ready to grow as artists</div>
+            <h3>Your first <span class="v5-grad">festival booking</span> in 90&nbsp;days.</h3>
+            <div class="v9-card-guar"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>Or we keep helping you for free until you do.</div>
+            <p>Build your profile, releases, network and bookings, with weekly accountability and direct access to the industry.</p>
+            <ul><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ff683e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Weekly live sessions</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ff683e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Feedback on your artist career</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ff683e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Community + industry access</span></li></ul>
+            <span class="hp4-path-btn">Book your free call <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+          </div>
+        </a>
       </div>
     </div>
   </section>
 
-  <section class="section guarantee-sec">
-    <div class="section-eyebrow" style="text-align:center;">Our Industry Code Guarantee</div>
-    <div class="promise-mini"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg><div><b>No festival booking or three gigs within 90 days?</b><p>We coach you 1-on-1 until you do, plus opportunities from our own network.<span class="g-cond">Full conditions on your call.</span></p></div></div>
-  </section>
-
 
   <!-- ══════════════════════════════════════════════
-       The Industry Code (Core method)
+       The method: Anatomy of Sound + Industry Code
        ══════════════════════════════════════════════ -->
 <section style="padding:5rem 20px;">
   <div style="max-width:1000px;margin:0 auto;">
-    <div style="font-size:0.7rem;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--accent);margin-bottom:14px;text-align:center;">The Industry Code</div>
-    <h2 style="font-size:clamp(1.6rem,3.5vw,2.4rem);font-weight:700;letter-spacing:-0.02em;text-align:center;margin-bottom:0.75rem;">Your route from producer to booked&nbsp;artist.</h2>
-    <p style="text-align:center;color:var(--muted);max-width:56ch;margin:0 auto 3rem;font-size:0.95rem;">A three-phase plan to work towards a festival booking or three gigs in your first 90 days.</p>
+    <div style="font-size:0.7rem;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--accent);margin-bottom:14px;text-align:center;">The method</div>
+    <h2 style="font-size:clamp(1.6rem,3.5vw,2.4rem);font-weight:700;letter-spacing:-0.02em;text-align:center;margin-bottom:0.75rem;">The Anatomy of Sound &amp; The Industry&nbsp;Code.</h2>
+    <p style="text-align:center;color:var(--muted);max-width:58ch;margin:0 auto 3rem;font-size:0.95rem;">First you learn to finish your music. Then you build the career around it. Each path follows its own three-phase method, and you start where you are now.</p>
+    <div class="ac-method-group">
+      <div class="ac-method-label"><span>Base</span><b>The Anatomy of Sound</b></div>
+    <div class="lp-grid">
+      <div class="lp-step">
+        <div style="width:40px;height:40px;margin:0 auto 10px;border-radius:10px;background:rgba(255,104,62,0.1);display:flex;align-items:center;justify-content:center;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M2 12.0001L11.6422 16.8212C11.7734 16.8868 11.839 16.9196 11.9078 16.9325C11.9687 16.9439 12.0313 16.9439 12.0922 16.9325C12.161 16.9196 12.2266 16.8868 12.3578 16.8212L22 12.0001M2 17.0001L11.6422 21.8212C11.7734 21.8868 11.839 21.9196 11.9078 21.9325C11.9687 21.9439 12.0313 21.9439 12.0922 21.9325C12.161 21.9196 12.2266 21.8868 12.3578 21.8212L22 17.0001M2 7.00006L11.6422 2.17895C11.7734 2.11336 11.839 2.08056 11.9078 2.06766C11.9687 2.05622 12.0313 2.05622 12.0922 2.06766C12.161 2.08056 12.2266 2.11336 12.3578 2.17895L22 7.00006L12.3578 11.8212C12.2266 11.8868 12.161 11.9196 12.0922 11.9325C12.0313 11.9439 11.9687 11.9439 11.9078 11.9325C11.839 11.9196 11.7734 11.8868 11.6422 11.8212L2 7.00006Z" stroke="#ff683e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <span style="font-size:0.65rem;font-weight:700;color:var(--accent);letter-spacing:0.1em;display:block;margin-bottom:8px;">PHASE 1</span>
+        <span style="font-size:1rem;font-weight:700;display:block;margin-bottom:10px;">Build the foundation</span>
+        <p style="color:var(--muted);font-size:0.85rem;line-height:1.55;">Develop your groove, bassline, chords, melody and sound design in your own project.</p>
+      </div>
+      <div class="lp-connector"></div>
+      <div class="lp-step">
+        <div style="width:40px;height:40px;margin:0 auto 10px;border-radius:10px;background:rgba(255,104,62,0.1);display:flex;align-items:center;justify-content:center;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M9 18V6.35537C9 5.87383 9 5.63306 9.0876 5.43778C9.16482 5.26565 9.28917 5.11887 9.44627 5.0144C9.62449 4.89588 9.86198 4.8563 10.337 4.77714L19.137 3.31047C19.7779 3.20364 20.0984 3.15023 20.3482 3.243C20.5674 3.32441 20.7511 3.48005 20.8674 3.68286C21 3.91398 21 4.23889 21 4.8887V16M9 18C9 19.6568 7.65685 21 6 21C4.34315 21 3 19.6568 3 18C3 16.3431 4.34315 15 6 15C7.65685 15 9 16.3431 9 18ZM21 16C21 17.6568 19.6569 19 18 19C16.3431 19 15 17.6568 15 16C15 14.3431 16.3431 13 18 13C19.6569 13 21 14.3431 21 16Z" stroke="#ff683e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <span style="font-size:0.65rem;font-weight:700;color:var(--accent);letter-spacing:0.1em;display:block;margin-bottom:8px;">PHASE 2</span>
+        <span style="font-size:1rem;font-weight:700;display:block;margin-bottom:10px;">Turn your loop into a full track</span>
+        <p style="color:var(--muted);font-size:0.85rem;line-height:1.55;">Build the arrangement, transitions and energy from intro to outro.</p>
+      </div>
+      <div class="lp-connector"></div>
+      <div class="lp-step">
+        <div style="width:40px;height:40px;margin:0 auto 10px;border-radius:10px;background:rgba(255,104,62,0.1);display:flex;align-items:center;justify-content:center;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M7.96668 14.7219L7 22L11.5884 19.247C11.7381 19.1572 11.8129 19.1123 11.8928 19.0947C11.9634 19.0792 12.0366 19.0792 12.1072 19.0947C12.1871 19.1123 12.2619 19.1572 12.4116 19.247L17 22L16.0343 14.7212M19 9C19 12.866 15.866 16 12 16C8.13401 16 5 12.866 5 9C5 5.13401 8.13401 2 12 2C15.866 2 19 5.13401 19 9Z" stroke="#ff683e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <span style="font-size:0.65rem;font-weight:700;color:var(--accent);letter-spacing:0.1em;display:block;margin-bottom:8px;">PHASE 3</span>
+        <span style="font-size:1rem;font-weight:700;display:block;margin-bottom:10px;">Finish your track</span>
+        <p style="color:var(--muted);font-size:0.85rem;line-height:1.55;">Refine the mix and master, and learn how to recognise when your track is ready.</p>
+      </div>
+    </div>
+    </div>
+    <div class="ac-method-group">
+      <div class="ac-method-label"><span>Core</span><b>The Industry Code</b></div>
     <div class="lp-grid">
       <div class="lp-step">
         <div style="width:40px;height:40px;margin:0 auto 10px;border-radius:10px;background:rgba(255,104,62,0.1);display:flex;align-items:center;justify-content:center;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M2 12.0001L11.6422 16.8212C11.7734 16.8868 11.839 16.9196 11.9078 16.9325C11.9687 16.9439 12.0313 16.9439 12.0922 16.9325C12.161 16.9196 12.2266 16.8868 12.3578 16.8212L22 12.0001M2 17.0001L11.6422 21.8212C11.7734 21.8868 11.839 21.9196 11.9078 21.9325C11.9687 21.9439 12.0313 21.9439 12.0922 21.9325C12.161 21.9196 12.2266 21.8868 12.3578 21.8212L22 17.0001M2 7.00006L11.6422 2.17895C11.7734 2.11336 11.839 2.08056 11.9078 2.06766C11.9687 2.05622 12.0313 2.05622 12.0922 2.06766C12.161 2.08056 12.2266 2.11336 12.3578 2.17895L22 7.00006L12.3578 11.8212C12.2266 11.8868 12.161 11.9196 12.0922 11.9325C12.0313 11.9439 11.9687 11.9439 11.9078 11.9325C11.839 11.9196 11.7734 11.8868 11.6422 11.8212L2 7.00006Z" stroke="#ff683e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
@@ -1467,7 +1525,7 @@
         <p style="color:var(--muted);font-size:0.85rem;line-height:1.55;">Find the right promoters, venues and festivals, build your press kit, and write personal outreach and follow-ups with feedback from Rise.</p>
       </div>
     </div>
-    <p style="text-align:center;color:var(--muted);max-width:60ch;margin:2rem auto 0;font-size:0.88rem;line-height:1.6;">You work on your personal artist development plan every week. After the first 90 days you keep going for the rest of the year: releasing, playing and building your network on a steady rhythm.</p>
+    </div>
     <div class="v5-mid-cta">
       <a class="v5-btn" href="#apply" onclick="return goApply()">Book your free call <span aria-hidden="true">&rarr;</span></a>
       <p>Takes 60 seconds &middot; No payment required</p>
@@ -1477,8 +1535,8 @@
 
   <section class="section coach-section" id="coach">
     <div class="section-inner">
-      <div class="section-eyebrow">Your coaches</div>
-      <h2 class="section-heading">The people who guide your year, live, every&nbsp;week.</h2>
+      <div class="section-eyebrow">The team</div>
+      <h2 class="section-heading">Learn from people doing it every&nbsp;day.</h2>
       <div class="v5-coaches">
 
       <div class="coach-large-card">
@@ -1486,7 +1544,7 @@
         <div class="coach-large-info">
           <div class="coach-large-name">Maurits</div>
           <div class="coach-label">Artist Development Coach</div>
-          <p class="coach-large-bio">Runs the operations and artist development side of Rise. Maurits holds you accountable every single week inside Core, making sure you hit the goals you set.</p>
+          <p class="coach-large-bio">Runs the operations and artist development side of Rise. Maurits holds you accountable every week, making sure you hit the goals you set.</p>
         </div>
       </div>
 
@@ -1541,66 +1599,50 @@
 
         <div class="faq-item">
           <button class="faq-question" onclick="this.parentElement.classList.toggle('open')">
+            <span>What's the difference between Base and Core?</span>
+            <span class="faq-icon"></span>
+          </button>
+          <div class="faq-a">Base is about finishing your music: six months of weekly live classes on production, with feedback on your own tracks. Core is for producers who already finish tracks and want to build the career around them: profile, releases, network and bookings, for a year. Not sure which one fits? We decide that together on your call.</div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" onclick="this.parentElement.classList.toggle('open')">
             <span>Is there a guarantee?</span>
             <span class="faq-icon"></span>
           </button>
-          <div class="faq-a">Yes. If you join the check-ins, do your outreach every week and follow The Industry Code, and you don't have a festival booking or three gigs within 90 days, someone from the Rise team personally coaches you 1-on-1, on top of your regular Core program, until you reach that goal, and we actively look at opportunities within our own network of labels, promoters and our agency. We go through the full conditions on your call.</div>
+          <div class="faq-a">Yes, for both. Base: your first label-release-ready track in 90 days. Core: your first festival booking or three gigs in 90 days. If you do the work and don&rsquo;t get there, we keep helping you for free until you do. We go through the full conditions on your call.</div>
         </div>
 
         <div class="faq-item">
           <button class="faq-question" onclick="this.parentElement.classList.toggle('open')">
-            <span>Will Rise book gigs for me?</span>
+            <span>Will Rise sign me or book gigs for me?</span>
             <span class="faq-icon"></span>
           </button>
-          <div class="faq-a">No. Rise teaches you how to get booked. We are not a booking agency and we don't book you. You learn to build your profile, find the right promoters and festivals and do your own outreach, with feedback from us along the way. And if you don't reach your 90-day goal under the guarantee conditions, we also look at opportunities within our own network.</div>
+          <div class="faq-a">No. Rise is a coaching program, not a label, management or booking agency. We teach you how to finish your music, release it and get booked yourself, with feedback from us along the way.</div>
         </div>
 
         <div class="faq-item">
           <button class="faq-question" onclick="this.parentElement.classList.toggle('open')">
-            <span>What if I'm not sure Core is right for me?</span>
+            <span>Can I pay in instalments?</span>
             <span class="faq-icon"></span>
           </button>
-          <div class="faq-a">Core is for producers ready to fight for their career. It isn't a soft sell. If you're not there yet, Base or the subscription is the better starting point, and that's completely fine.</div>
+          <div class="faq-a">Yes. Both programs can be paid in full or in instalments. We walk through the options together on your call.</div>
         </div>
 
         <div class="faq-item">
           <button class="faq-question" onclick="this.parentElement.classList.toggle('open')">
-            <span>Can I pay in installments?</span>
+            <span>Do I need to be an advanced producer?</span>
             <span class="faq-icon"></span>
           </button>
-          <div class="faq-a">Yes. Core can be paid in full or in 4, 6 or 12 instalments, starting with a &euro;375 deposit. We walk through the options together on your call.</div>
+          <div class="faq-a">No. If you can open your DAW and make a loop, Base is built for you. If you already finish full tracks, Core is the next step. On the call we look at where you are.</div>
         </div>
 
         <div class="faq-item">
           <button class="faq-question" onclick="this.parentElement.classList.toggle('open')">
-            <span>What happens after Core?</span>
+            <span>Who are the coaches?</span>
             <span class="faq-icon"></span>
           </button>
-          <div class="faq-a">Standard platform access ends when the year does. You can keep your access to the platform and community going through a subscription (&euro;&nbsp;50,- per month).</div>
-        </div>
-
-        <div class="faq-item">
-          <button class="faq-question" onclick="this.parentElement.classList.toggle('open')">
-            <span>Is Core the same as Base?</span>
-            <span class="faq-icon"></span>
-          </button>
-          <div class="faq-a">No. Base is about finishing your music. Core is for producers who already finish full tracks on their own and want to build the career around them: profile, releases, network and bookings.</div>
-        </div>
-
-        <div class="faq-item">
-          <button class="faq-question" onclick="this.parentElement.classList.toggle('open')">
-            <span>How long does Core run?</span>
-            <span class="faq-icon"></span>
-          </button>
-          <div class="faq-a">One year, with two group check-ins a week, your 90-day plan, and lesson modules unlocking throughout.</div>
-        </div>
-
-        <div class="faq-item">
-          <button class="faq-question" onclick="this.parentElement.classList.toggle('open')">
-            <span>Who coaches Core?</span>
-            <span class="faq-icon"></span>
-          </button>
-          <div class="faq-a">Maurits leads the group check-ins as artist development coach: accountability and hitting your goals. Production feedback on your tracks comes from our production coaches; who that is depends on your group.</div>
+          <div class="faq-a">Working artists and industry people: Maurits and Samu on artist development, and our production coaches on your tracks. Which coach you work with depends on your path and group.</div>
         </div>
 
       </div>
@@ -1609,9 +1651,9 @@
 
   <section class="closing">
     <div class="closing-inner">
-      <div class="step-label">Apply for your spot</div>
-      <h2>Ready to take serious steps? This is where that&nbsp;starts.</h2>
-      <p>Core isn't for people testing the water. It's for producers who've decided this is the career they want, and are ready to be held to that decision, every week, for a year.</p>
+      <div class="step-label">Your next step</div>
+      <h2>Ninety days pass either way. Spend them&nbsp;building.</h2>
+      <p>Whether you want to finish your tracks or get booked, Rise gives you the coaching, structure and people to get there.</p>
       <a href="#apply" onclick="return goApply()" class="hero-cta">
         Book your free call
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
