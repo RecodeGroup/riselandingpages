@@ -1320,6 +1320,21 @@
     .w9-thumb-lock { position:absolute; left:50%; bottom:16px; transform:translateX(-50%); display:inline-flex; align-items:center; gap:7px; white-space:nowrap; padding:7px 14px; border-radius:999px; font-size:.8rem; font-weight:600; color:#fff; background:rgba(10,10,10,.72); backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); }
     .w9-thumb:focus-visible { outline:2px solid #ff683e; outline-offset:3px; }
     @media (max-width:560px) { .w9-thumb-play { width:64px; height:64px; } .w9-thumb-lock { font-size:.72rem; bottom:10px; } }
+    /* academy v9: opt-in as a pop-up */
+    .ac-hero-cta { text-align:center; margin-top:1.75rem; }
+    .ac-hero-cta .form-note { text-align:center !important; }
+    .ac-hero-cta .v5-btn { border:0; cursor:pointer; font-family:inherit; }
+    .ac-modal { position:fixed; inset:0; z-index:1000; display:flex; align-items:center; justify-content:center; padding:20px; opacity:0; transition:opacity .2s ease; }
+    .ac-modal.on { opacity:1; }
+    .ac-modal[hidden] { display:none; }
+    .ac-modal-backdrop { position:absolute; inset:0; background:rgba(0,0,0,.72); backdrop-filter:blur(4px); -webkit-backdrop-filter:blur(4px); }
+    .ac-modal-box { position:relative; width:100%; max-width:520px; max-height:calc(100vh - 40px); overflow-y:auto; transform:translateY(12px); transition:transform .2s ease; }
+    .ac-modal.on .ac-modal-box { transform:none; }
+    .ac-modal-box .apply-card { margin:0; }
+    .ac-modal-box .form-note { text-align:center; }
+    .ac-modal-x { position:absolute; top:10px; right:12px; z-index:2; width:34px; height:34px; border-radius:50%; border:0; background:rgba(255,255,255,.08); color:#fff; font-size:22px; line-height:1; cursor:pointer; }
+    .ac-modal-x:hover { background:rgba(255,255,255,.16); }
+    html.ac-modal-open, html.ac-modal-open body { overflow:hidden; }
   </style>
 </head>
 <body class="has-urgency-bar">
@@ -1358,33 +1373,15 @@
           <button type="button" class="w9-thumb" onclick="return goApply(true)" aria-label="Watch the video: fill in your details first">
             <img src="../assets/Pages/Core/vsl-v9/core-vsl-v9.jpg" alt="" width="1280" height="720">
             <span class="w9-thumb-play"><svg viewBox="0 0 80 80" fill="none" aria-hidden="true"><circle cx="40" cy="40" r="38" fill="rgba(255,104,62,0.92)"/><polygon points="32,24 60,40 32,56" fill="#0a0a0a"/></svg></span>
-            <span class="w9-thumb-lock"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Fill in your details below to watch</span>
+            <span class="w9-thumb-lock"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Click to watch the video</span>
           </button>
           <div class="v5-video-cap"><span class="v5-live"><b class="v5-glow">Free video:</b>&nbsp;how Rise works</span></div>
         </div>
       </div>
 
-      <div class="v5-apply-wrap">
-        <div class="apply-card" id="apply">
-          <div class="apply-top"><span>Watch the video</span></div>
-          <div class="apply-bar" aria-hidden="true"><i style="width:50%"></i></div>
-          <div id="optin-body">
-            <h2 class="apply-q">Get instant access</h2>
-            <p class="apply-help">Fill in your details and the video opens right away.</p>
-            <form class="form-step" id="optin-form" novalidate>
-              <div class="form-row">
-                <input type="text" name="name" placeholder="Your full name" autocomplete="name" required>
-                <input type="email" name="email" placeholder="you@example.com" autocomplete="email" required>
-                <input type="tel" name="phone" placeholder="WhatsApp number (incl. country code)" autocomplete="tel" required>
-                <input type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
-                <label class="apply-consent"><input type="checkbox" name="consent" required><span>I agree that Rise Artist Academy may contact me by email, phone and WhatsApp using the information I provide.</span></label>
-              </div>
-              <p class="slot-err" id="optin-err" hidden></p>
-              <button type="submit" class="btn-continue">Watch the video &rarr;</button>
-            </form>
-          </div>
-        </div>
-        <p class="form-note">Takes less than 60 seconds &middot; We never sell your details</p>
+      <div class="v5-apply-wrap ac-hero-cta">
+        <button type="button" class="v5-btn" onclick="return goApply(true)">Watch the video <span aria-hidden="true">&rarr;</span></button>
+        <p class="form-note">Free &middot; Instant access &middot; Takes less than 60 seconds</p>
       </div>
 
       <div class="v5-stats">
@@ -1771,12 +1768,20 @@
     })();
 
     // All "Apply" buttons scroll back to the form
-    function goApply(focus) {
-      var el = document.getElementById("apply");
-      if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
-      if (focus === true) setTimeout(function() { var f = document.querySelector('#optin-form [name="name"]'); if (f) f.focus({ preventScroll: true }); }, 450);
+    function goApply() {
+      var m = document.getElementById("ac-modal"); if (!m) return false;
+      m.hidden = false; document.documentElement.classList.add("ac-modal-open");
+      requestAnimationFrame(function() { m.classList.add("on"); });
+      setTimeout(function() { var f = document.querySelector('#optin-form [name="name"]'); if (f) f.focus({ preventScroll: true }); }, 250);
       return false;
     }
+    function closeApply() {
+      var m = document.getElementById("ac-modal"); if (!m || m.hidden) return;
+      m.classList.remove("on"); document.documentElement.classList.remove("ac-modal-open");
+      setTimeout(function() { m.hidden = true; }, 200);
+    }
+    document.addEventListener("click", function(e) { if (e.target.closest("[data-close]")) closeApply(); });
+    document.addEventListener("keydown", function(e) { if (e.key === "Escape") closeApply(); });
 
 
     // ── Core VSL Player: play/pause, 10s back + volume only (no seeking forward, no fullscreen) ──
@@ -1868,7 +1873,7 @@
 
     // ── v4: header "Apply Now" appears once the form has scrolled out of view ──
     (function() {
-      var form = document.getElementById('apply');
+      var form = document.querySelector('.ac-hero-cta');
       if (!form || !('IntersectionObserver' in window)) { document.body.classList.add('show-header-cta'); return; }
       new IntersectionObserver(function(entries) {
         var e = entries[0];
@@ -2029,5 +2034,33 @@
   }, 5500);
 })();
 </script>
+
+  <!-- opt-in pop-up: opens from every "Watch the video" button and the video thumbnail -->
+  <div class="ac-modal" id="ac-modal" hidden>
+    <div class="ac-modal-backdrop" data-close></div>
+    <div class="ac-modal-box" role="dialog" aria-modal="true" aria-label="Watch the video">
+      <button type="button" class="ac-modal-x" data-close aria-label="Close">&times;</button>
+      <div class="apply-card" id="apply">
+          <div class="apply-top"><span>Watch the video</span></div>
+          <div class="apply-bar" aria-hidden="true"><i style="width:50%"></i></div>
+          <div id="optin-body">
+            <h2 class="apply-q">Get instant access</h2>
+            <p class="apply-help">Fill in your details and the video opens right away.</p>
+            <form class="form-step" id="optin-form" novalidate>
+              <div class="form-row">
+                <input type="text" name="name" placeholder="Your full name" autocomplete="name" required>
+                <input type="email" name="email" placeholder="you@example.com" autocomplete="email" required>
+                <input type="tel" name="phone" placeholder="WhatsApp number (incl. country code)" autocomplete="tel" required>
+                <input type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+                <label class="apply-consent"><input type="checkbox" name="consent" required><span>I agree that Rise Artist Academy may contact me by email, phone and WhatsApp using the information I provide.</span></label>
+              </div>
+              <p class="slot-err" id="optin-err" hidden></p>
+              <button type="submit" class="btn-continue">Watch the video &rarr;</button>
+            </form>
+          </div>
+        </div>
+        <p class="form-note">Takes less than 60 seconds &middot; We never sell your details</p>
+    </div>
+  </div>
 </body>
 </html>
