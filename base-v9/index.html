@@ -1650,7 +1650,7 @@
       var BOOK_API = "https://rnegaikmtgcjyyykqocp.supabase.co/functions/v1/rise-booking";
       var FALLBACK_URL = "https://book.riseartistacademy.com/widget/booking/aS4pjz9Hwf96QGdEhatG";
       var TZ = (function(){ try { return Intl.DateTimeFormat().resolvedOptions().timeZone || "Europe/Amsterdam"; } catch(e) { return "Europe/Amsterdam"; } })();
-      var slotsP = null, slots = null, slotDay = "", slotTime = "", slotAck = false, slotShow = false;
+      var slotsP = null, slots = null, slotDay = "", slotTime = "", slotAck = false, slotShow = true;
       function loadSlots(force) {
         if (slotsP && !force) return slotsP;
         slotsP = fetch(BOOK_API + "?tz=" + encodeURIComponent(TZ)).then(function(r) { return r.json(); }).then(function(j) {
@@ -1754,15 +1754,13 @@
             '<p class="slot-tz">Times shown in your timezone (' + esc(TZ.replace(/_/g, " ")) + ')</p>' + (msg ? '<p class="slot-err">' + esc(msg) + '</p>' : '') +
             '<input type="text" name="website" id="slot-hp" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">' +
             '<label class="apply-consent slot-ack"><input type="checkbox" id="slot-ack"' + (slotAck ? ' checked' : '') + '><span>I understand that Rise Artist Academy offers premium programs that require commitment, and I am genuinely interested in investing in my development as an artist.</span></label>' +
-            '<label class="apply-consent slot-ack slot-ack2"><input type="checkbox" id="slot-show"' + (slotShow ? ' checked' : '') + '><span>I know the Rise team blocks out real time for this call. I will show up on time, and if I need to reschedule, I will let you know in advance.</span></label>' +
-            '<button type="button" class="btn-continue" id="slot-book"' + (slotTime && slotAck && slotShow ? '' : ' disabled') + '>' + (!slotTime ? 'Select a time' : (slotAck && slotShow ? 'Book my call &rarr;' : 'Tick both boxes to book')) + '</button>';
+            '<button type="button" class="btn-continue" id="slot-book"' + (slotTime && slotAck && slotShow ? '' : ' disabled') + '>' + (!slotTime ? 'Select a time' : (slotAck && slotShow ? 'Book my call &rarr;' : 'Tick the box to book')) + '</button>';
           var on = ui.querySelector(".slot-day.on"); if (on && on.scrollIntoView) on.parentNode.scrollLeft = on.offsetLeft - on.parentNode.offsetLeft - 8;
           ui.querySelectorAll(".slot-day").forEach(function(b) { b.addEventListener("click", function() { slotDay = b.getAttribute("data-d"); slotTime = ""; renderSlots(); }); });
           ui.querySelectorAll(".slot-time").forEach(function(b) { b.addEventListener("click", function() { slotTime = b.getAttribute("data-t"); renderSlots(); }); });
           function syncBook() { var bb = document.getElementById("slot-book"); var ok = slotAck && slotShow;
-            bb.disabled = !(slotTime && ok); bb.innerHTML = !slotTime ? "Select a time" : (ok ? "Book my call &rarr;" : "Tick both boxes to book"); }
+            bb.disabled = !(slotTime && ok); bb.innerHTML = !slotTime ? "Select a time" : (ok ? "Book my call &rarr;" : "Tick the box to book"); }
           document.getElementById("slot-ack").addEventListener("change", function(e) { slotAck = e.target.checked; syncBook(); });
-          document.getElementById("slot-show").addEventListener("change", function(e) { slotShow = e.target.checked; syncBook(); });
           document.getElementById("slot-book").addEventListener("click", book);
         }).catch(function() {
           var ui = document.getElementById("slot-ui");
