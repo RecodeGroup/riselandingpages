@@ -1323,6 +1323,9 @@
     @media (max-width:560px) { .w9-thumb-play { width:64px; height:64px; } .w9-thumb-lock { font-size:.72rem; bottom:10px; } }
     .v5-hero h1 .v9-icp { display:block; font-size:.78rem; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); margin-bottom:12px; }
     @media (max-width:900px) { .v5-hero h1 .v9-icp { font-size:.68rem; margin-bottom:10px; } }
+    /* academy: equal method cards, max 3 lines of text */
+    .ac-method-group .lp-step > span:nth-of-type(2) { white-space:nowrap; }
+    .ac-method-group .lp-step p { display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; min-height:calc(3 * 1.55em); }
   </style>
 </head>
 <body class="has-urgency-bar">
@@ -1497,21 +1500,21 @@
         <div style="width:40px;height:40px;margin:0 auto 10px;border-radius:10px;background:rgba(255,104,62,0.1);display:flex;align-items:center;justify-content:center;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M2 12.0001L11.6422 16.8212C11.7734 16.8868 11.839 16.9196 11.9078 16.9325C11.9687 16.9439 12.0313 16.9439 12.0922 16.9325C12.161 16.9196 12.2266 16.8868 12.3578 16.8212L22 12.0001M2 17.0001L11.6422 21.8212C11.7734 21.8868 11.839 21.9196 11.9078 21.9325C11.9687 21.9439 12.0313 21.9439 12.0922 21.9325C12.161 21.9196 12.2266 21.8868 12.3578 21.8212L22 17.0001M2 7.00006L11.6422 2.17895C11.7734 2.11336 11.839 2.08056 11.9078 2.06766C11.9687 2.05622 12.0313 2.05622 12.0922 2.06766C12.161 2.08056 12.2266 2.11336 12.3578 2.17895L22 7.00006L12.3578 11.8212C12.2266 11.8868 12.161 11.9196 12.0922 11.9325C12.0313 11.9439 11.9687 11.9439 11.9078 11.9325C11.839 11.9196 11.7734 11.8868 11.6422 11.8212L2 7.00006Z" stroke="#ff683e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
         <span style="font-size:0.65rem;font-weight:700;color:var(--accent);letter-spacing:0.1em;display:block;margin-bottom:8px;">PHASE 1</span>
         <span style="font-size:1rem;font-weight:700;display:block;margin-bottom:10px;">Build the foundation</span>
-        <p style="color:var(--muted);font-size:0.85rem;line-height:1.55;">Develop your groove, bassline, chords, melody and sound design in your own project.</p>
+        <p style="color:var(--muted);font-size:0.85rem;line-height:1.55;">Groove, bassline, chords and sound design in your own project.</p>
       </div>
       <div class="lp-connector"></div>
       <div class="lp-step">
         <div style="width:40px;height:40px;margin:0 auto 10px;border-radius:10px;background:rgba(255,104,62,0.1);display:flex;align-items:center;justify-content:center;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M9 18V6.35537C9 5.87383 9 5.63306 9.0876 5.43778C9.16482 5.26565 9.28917 5.11887 9.44627 5.0144C9.62449 4.89588 9.86198 4.8563 10.337 4.77714L19.137 3.31047C19.7779 3.20364 20.0984 3.15023 20.3482 3.243C20.5674 3.32441 20.7511 3.48005 20.8674 3.68286C21 3.91398 21 4.23889 21 4.8887V16M9 18C9 19.6568 7.65685 21 6 21C4.34315 21 3 19.6568 3 18C3 16.3431 4.34315 15 6 15C7.65685 15 9 16.3431 9 18ZM21 16C21 17.6568 19.6569 19 18 19C16.3431 19 15 17.6568 15 16C15 14.3431 16.3431 13 18 13C19.6569 13 21 14.3431 21 16Z" stroke="#ff683e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
         <span style="font-size:0.65rem;font-weight:700;color:var(--accent);letter-spacing:0.1em;display:block;margin-bottom:8px;">PHASE 2</span>
-        <span style="font-size:1rem;font-weight:700;display:block;margin-bottom:10px;">Turn your loop into a full track</span>
-        <p style="color:var(--muted);font-size:0.85rem;line-height:1.55;">Build the arrangement, transitions and energy from intro to outro.</p>
+        <span style="font-size:1rem;font-weight:700;display:block;margin-bottom:10px;">From loop to track</span>
+        <p style="color:var(--muted);font-size:0.85rem;line-height:1.55;">Arrangement, transitions and energy from intro to outro.</p>
       </div>
       <div class="lp-connector"></div>
       <div class="lp-step">
         <div style="width:40px;height:40px;margin:0 auto 10px;border-radius:10px;background:rgba(255,104,62,0.1);display:flex;align-items:center;justify-content:center;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M7.96668 14.7219L7 22L11.5884 19.247C11.7381 19.1572 11.8129 19.1123 11.8928 19.0947C11.9634 19.0792 12.0366 19.0792 12.1072 19.0947C12.1871 19.1123 12.2619 19.1572 12.4116 19.247L17 22L16.0343 14.7212M19 9C19 12.866 15.866 16 12 16C8.13401 16 5 12.866 5 9C5 5.13401 8.13401 2 12 2C15.866 2 19 5.13401 19 9Z" stroke="#ff683e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
         <span style="font-size:0.65rem;font-weight:700;color:var(--accent);letter-spacing:0.1em;display:block;margin-bottom:8px;">PHASE 3</span>
         <span style="font-size:1rem;font-weight:700;display:block;margin-bottom:10px;">Finish your track</span>
-        <p style="color:var(--muted);font-size:0.85rem;line-height:1.55;">Refine the mix and master, and learn how to recognise when your track is ready.</p>
+        <p style="color:var(--muted);font-size:0.85rem;line-height:1.55;">Mix, master and learn when your track is ready.</p>
       </div>
     </div>
     </div>
@@ -1522,22 +1525,22 @@
       <div class="lp-step">
         <div style="width:40px;height:40px;margin:0 auto 10px;border-radius:10px;background:rgba(255,104,62,0.1);display:flex;align-items:center;justify-content:center;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M2 12.0001L11.6422 16.8212C11.7734 16.8868 11.839 16.9196 11.9078 16.9325C11.9687 16.9439 12.0313 16.9439 12.0922 16.9325C12.161 16.9196 12.2266 16.8868 12.3578 16.8212L22 12.0001M2 17.0001L11.6422 21.8212C11.7734 21.8868 11.839 21.9196 11.9078 21.9325C11.9687 21.9439 12.0313 21.9439 12.0922 21.9325C12.161 21.9196 12.2266 21.8868 12.3578 21.8212L22 17.0001M2 7.00006L11.6422 2.17895C11.7734 2.11336 11.839 2.08056 11.9078 2.06766C11.9687 2.05622 12.0313 2.05622 12.0922 2.06766C12.161 2.08056 12.2266 2.11336 12.3578 2.17895L22 7.00006L12.3578 11.8212C12.2266 11.8868 12.161 11.9196 12.0922 11.9325C12.0313 11.9439 11.9687 11.9439 11.9078 11.9325C11.839 11.9196 11.7734 11.8868 11.6422 11.8212L2 7.00006Z" stroke="#ff683e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
         <span style="font-size:0.65rem;font-weight:700;color:var(--accent);letter-spacing:0.1em;display:block;margin-bottom:8px;">PHASE 4</span>
-        <span style="font-size:1rem;font-weight:700;display:block;margin-bottom:10px;">Your sound and story</span>
-        <p style="color:var(--muted);font-size:0.85rem;line-height:1.55;">Define your sound, your positioning and the line-ups you fit.</p>
+        <span style="font-size:1rem;font-weight:700;display:block;margin-bottom:10px;">Sound and story</span>
+        <p style="color:var(--muted);font-size:0.85rem;line-height:1.55;">Define your sound, your story and the line-ups you fit.</p>
       </div>
       <div class="lp-connector"></div>
       <div class="lp-step">
         <div style="width:40px;height:40px;margin:0 auto 10px;border-radius:10px;background:rgba(255,104,62,0.1);display:flex;align-items:center;justify-content:center;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M21 18V12C21 7.02944 16.9706 3 12 3C7.02944 3 3 7.02944 3 12V18M5.5 21C4.11929 21 3 19.8807 3 18.5V16.5C3 15.1193 4.11929 14 5.5 14C6.88071 14 8 15.1193 8 16.5V18.5C8 19.8807 6.88071 21 5.5 21ZM18.5 21C17.1193 21 16 19.8807 16 18.5V16.5C16 15.1193 17.1193 14 18.5 14C19.8807 14 21 15.1193 21 16.5V18.5C21 19.8807 19.8807 21 18.5 21Z" stroke="#ff683e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
         <span style="font-size:0.65rem;font-weight:700;color:var(--accent);letter-spacing:0.1em;display:block;margin-bottom:8px;">PHASE 5</span>
         <span style="font-size:1rem;font-weight:700;display:block;margin-bottom:10px;">Your artist profile</span>
-        <p style="color:var(--muted);font-size:0.85rem;line-height:1.55;">Build your photos, bio, socials, your three strongest tracks and a mix that shows how you play.</p>
+        <p style="color:var(--muted);font-size:0.85rem;line-height:1.55;">Photos, bio, socials, your best tracks and a DJ mix.</p>
       </div>
       <div class="lp-connector"></div>
       <div class="lp-step">
         <div style="width:40px;height:40px;margin:0 auto 10px;border-radius:10px;background:rgba(255,104,62,0.1);display:flex;align-items:center;justify-content:center;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M9 18V6.35537C9 5.87383 9 5.63306 9.0876 5.43778C9.16482 5.26565 9.28917 5.11887 9.44627 5.0144C9.62449 4.89588 9.86198 4.8563 10.337 4.77714L19.137 3.31047C19.7779 3.20364 20.0984 3.15023 20.3482 3.243C20.5674 3.32441 20.7511 3.48005 20.8674 3.68286C21 3.91398 21 4.23889 21 4.8887V16M9 18C9 19.6568 7.65685 21 6 21C4.34315 21 3 19.6568 3 18C3 16.3431 4.34315 15 6 15C7.65685 15 9 16.3431 9 18ZM21 16C21 17.6568 19.6569 19 18 19C16.3431 19 15 17.6568 15 16C15 14.3431 16.3431 13 18 13C19.6569 13 21 14.3431 21 16Z" stroke="#ff683e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
         <span style="font-size:0.65rem;font-weight:700;color:var(--accent);letter-spacing:0.1em;display:block;margin-bottom:8px;">PHASE 6</span>
         <span style="font-size:1rem;font-weight:700;display:block;margin-bottom:10px;">Getting booked</span>
-        <p style="color:var(--muted);font-size:0.85rem;line-height:1.55;">Find the right promoters, venues and festivals, build your press kit, and write personal outreach and follow-ups with feedback from Rise.</p>
+        <p style="color:var(--muted);font-size:0.85rem;line-height:1.55;">Find promoters and festivals and do your own outreach.</p>
       </div>
     </div>
     </div>
