@@ -1270,86 +1270,63 @@
     .ac-method-label { display:flex; align-items:center; justify-content:center; gap:10px; margin:0 0 1.25rem; font-size:.78rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); }
     .ac-method-label b { color:#fff; letter-spacing:.12em; }
     .ac-method-label span { padding:3px 10px; border-radius:99px; border:1px solid rgba(255,104,62,.45); color:var(--accent); font-size:.68rem; }
-
-    /* ── webinar v9 ── */
-    .w9-pill { display:inline-flex; align-items:center; gap:8px; margin-top:14px; padding:7px 14px; border-radius:999px; font-size:.82rem; font-weight:600; letter-spacing:0; text-transform:none; color:#ffd9cc; background:rgba(255,104,62,.1); border:1px solid rgba(255,104,62,.32); }
-    .w9-pill i { width:7px; height:7px; border-radius:50%; background:#ff683e; box-shadow:0 0 0 0 rgba(255,104,62,.6); animation:w9pulse 1.8s infinite; }
-    @keyframes w9pulse { 70% { box-shadow:0 0 0 8px rgba(255,104,62,0); } 100% { box-shadow:0 0 0 0 rgba(255,104,62,0); } }
-    .w9-without { list-style:none; padding:0; margin:18px 0 0; display:grid; gap:8px; }
-    .w9-without li { display:flex; align-items:center; gap:10px; color:var(--muted); font-size:.95rem; }
-    .w9-without li svg { flex:0 0 auto; color:#ff683e; opacity:.85; }
-    .w9-without b { color:var(--text, #fff); font-weight:600; }
-    .w9-cap { margin-top:10px; font-size:.78rem; color:var(--muted); text-align:center; }
-    .w9-cap b { color:#ffd9cc; font-weight:600; }
-    .w9-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-top:2rem; text-align:left; }
-    .w9-card { background:rgba(255,255,255,.03); border:1px solid var(--line); border-radius:14px; padding:20px; }
-    .w9-card .n { font-size:.68rem; font-weight:700; letter-spacing:.12em; color:#ff683e; display:block; margin-bottom:10px; }
-    .w9-card h3 { font-size:1rem; margin:0 0 8px; }
-    .w9-card p { color:var(--muted); font-size:.88rem; line-height:1.55; margin:0; }
-    .w9-g2 { display:grid; grid-template-columns:1fr 1fr; gap:14px; max-width:880px; margin:0 auto; }
-    .w9-g2 .promise-mini { margin:0; height:100%; }
-    .w9-g2 .w9-tag { display:block; font-size:.66rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:#ff683e; margin-bottom:6px; }
-    .w9-mid { text-align:center; margin-top:2rem; }
-    .w9-mid p { color:var(--muted); font-size:.8rem; margin-top:10px; }
-    .w9-steps { display:flex; flex-wrap:wrap; justify-content:center; gap:6px 10px; margin:0 0 14px; font-size:.8rem; color:var(--muted); }
-    .w9-steps span { display:inline-flex; align-items:center; gap:6px; }
-    .w9-steps b { width:20px; height:20px; border-radius:50%; display:inline-grid; place-items:center; font-size:.7rem; background:rgba(255,104,62,.14); color:#ff683e; }
-    .w9-steps em { font-style:normal; opacity:.4; }
-    .w9-step-label { display:block; text-align:center; font-size:.72rem; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:#ff683e; margin:0 0 10px; }
-    .w9-book-head { text-align:center; margin:2.5rem 0 1rem; }
-    .w9-book-head h2 { font-size:clamp(1.4rem,3vw,1.9rem); margin:0 0 6px; letter-spacing:-.02em; }
-    .w9-book-head p { color:var(--muted); font-size:.9rem; margin:0; }
-    .w9-facts { display:flex; flex-wrap:wrap; gap:8px; margin-top:16px; }
-    .w9-facts span { font-size:.8rem; padding:6px 12px; border-radius:999px; border:1px solid var(--line); color:var(--muted); background:rgba(255,255,255,.03); }
-    .w9-facts b { color:#fff; font-weight:600; }
-    .w9-after { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:2rem; text-align:left; }
-    .w9-after .w9-card.hot { border-color:rgba(255,104,62,.45); background:rgba(255,104,62,.06); }
-    .w9-done { text-align:center; padding:8px 0; }
-    @media (max-width:900px) {
-      .w9-grid { grid-template-columns:1fr 1fr; }
-      .w9-after, .w9-g2 { grid-template-columns:1fr; }
-    }
-    @media (max-width:560px) { .w9-grid { grid-template-columns:1fr; } }
-    @media (max-width:900px) { .v5-hero .w9-facts { order:3; margin:14px 0 0; } }
-    .w9-thumb { position:relative; display:block; width:100%; padding:0; border:1px solid rgba(255,104,62,.35); border-radius:16px; overflow:hidden; background:#000; cursor:pointer; aspect-ratio:16/9; box-shadow:0 20px 60px rgba(0,0,0,.5); }
-    .w9-thumb img { width:100%; height:100%; object-fit:cover; display:block; opacity:.78; transition:opacity .25s, transform .4s; }
-    .w9-thumb:hover img { opacity:.9; transform:scale(1.02); }
-    .w9-thumb-play { position:absolute; left:50%; top:50%; width:84px; height:84px; transform:translate(-50%,-50%); transition:transform .25s; }
-    .w9-thumb:hover .w9-thumb-play { transform:translate(-50%,-50%) scale(1.08); }
-    .w9-thumb-play svg { width:100%; height:100%; }
-    .w9-thumb-lock { position:absolute; left:50%; bottom:16px; transform:translateX(-50%); display:inline-flex; align-items:center; gap:7px; white-space:nowrap; padding:7px 14px; border-radius:999px; font-size:.8rem; font-weight:600; color:#fff; background:rgba(10,10,10,.72); backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); }
-    .w9-thumb:focus-visible { outline:2px solid #ff683e; outline-offset:3px; }
-    @media (max-width:560px) { .w9-thumb-play { width:64px; height:64px; } .w9-thumb-lock { font-size:.72rem; bottom:10px; } }
-    /* academy v9: opt-in as a pop-up */
-    .ac-hero-cta { text-align:center; margin-top:1.75rem; }
-    .ac-hero-cta .form-note { text-align:center !important; }
-    .ac-hero-cta .v5-btn { border:0; cursor:pointer; font-family:inherit; font-size:1.12rem; padding:18px 38px; border-radius:14px; }
-    @media (max-width:600px) { .ac-hero-cta .v5-btn { width:100%; justify-content:center; font-size:1.08rem; padding:18px 24px; } }
-    .ac-modal { position:fixed; inset:0; z-index:1000; display:flex; align-items:center; justify-content:center; padding:20px; opacity:0; transition:opacity .2s ease; }
-    .ac-modal.on { opacity:1; }
-    .ac-modal[hidden] { display:none; }
-    .ac-modal-backdrop { position:absolute; inset:0; background:rgba(0,0,0,.72); backdrop-filter:blur(4px); -webkit-backdrop-filter:blur(4px); }
-    .ac-modal-box { position:relative; width:100%; max-width:520px; max-height:calc(100vh - 40px); overflow-y:auto; transform:translateY(12px); transition:transform .2s ease; }
-    .ac-modal.on .ac-modal-box { transform:none; }
-    .ac-modal-box .apply-card { margin:0; }
-    .ac-modal-box .form-note { text-align:center; }
-    .ac-modal-x { position:absolute; top:10px; right:12px; z-index:2; width:34px; height:34px; border-radius:50%; border:0; background:rgba(255,255,255,.08); color:#fff; font-size:22px; line-height:1; cursor:pointer; }
-    .ac-modal-x:hover { background:rgba(255,255,255,.16); }
-    html.ac-modal-open, html.ac-modal-open body { overflow:hidden; }
     /* academy: equal method cards, max 3 lines of text */
     .ac-method-group .lp-step > span:nth-of-type(2) { white-space:nowrap; }
     .ac-method-group .lp-step p { display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; min-height:calc(3 * 1.55em); }
+    /* academy v9: method section, clean version */
+    .am-sec { border-top:1px solid var(--line); }
+    .am-inner { max-width:960px; margin:0 auto; }
+    .am-intro { text-align:center; color:var(--muted); max-width:52ch; margin:0 auto 2.5rem; font-size:.95rem; line-height:1.6; }
+    .am-grid { display:grid; grid-template-columns:1fr 1fr; gap:20px; text-align:left; }
+    .am-col { border:1px solid var(--line); border-radius:16px; padding:26px 26px 10px; background:rgba(255,255,255,.02); }
+    .am-col--core { border-color:rgba(255,104,62,.35); }
+    .am-head { padding-bottom:18px; border-bottom:1px solid var(--line); }
+    .am-tag { display:inline-block; font-size:.66rem; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); margin-bottom:8px; }
+    .am-head h3 { font-size:1.25rem; letter-spacing:-.01em; margin:0 0 4px; }
+    .am-head p { color:var(--muted); font-size:.9rem; margin:0; }
+    .am-list { list-style:none; margin:0; padding:0; }
+    .am-list li { display:flex; gap:16px; padding:18px 0; border-bottom:1px solid var(--line); }
+    .am-list li:last-child { border-bottom:0; }
+    .am-n { flex:0 0 auto; width:28px; font-size:.8rem; font-weight:700; color:var(--accent); font-variant-numeric:tabular-nums; padding-top:2px; }
+    .am-list b { display:block; font-size:.98rem; margin-bottom:4px; }
+    .am-list p { color:var(--muted); font-size:.88rem; line-height:1.5; margin:0; }
+    .am-sec .v5-mid-cta { margin-top:2.25rem; }
+    @media (max-width:800px) { .am-grid { grid-template-columns:1fr; } .am-col { padding:22px 20px 6px; } }
+    /* academy v9: method as one route that fills up step by step */
+    .ar-inner { max-width:1080px; margin:0 auto; }
+    .am-sec .section-heading { margin-bottom:2.25rem; }
+    .ar-groups { display:grid; grid-template-columns:1fr 1fr; gap:24px; margin-bottom:14px; font-size:.72rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); text-align:center; }
+    .ar-route { position:relative; display:grid; grid-template-columns:repeat(6,1fr); }
+    .ar-track { position:absolute; left:8.33%; right:8.33%; top:17px; height:2px; background:rgba(255,255,255,.14); border-radius:2px; overflow:hidden; }
+    .ar-track i { display:block; height:100%; width:0; background:var(--accent); transition:width 3s linear; }
+    .ar-route.run .ar-track i { width:100%; }
+    .ar-stop { position:relative; text-align:center; padding:0 6px; }
+    .ar-dot { position:relative; z-index:1; display:inline-grid; place-items:center; width:36px; height:36px; border-radius:50%; background:#161616; border:2px solid rgba(255,255,255,.22); color:rgba(255,255,255,.6); font-weight:700; font-size:.85rem;
+      transition:border-color .35s ease, color .35s ease, box-shadow .35s ease; transition-delay:calc(var(--i) * .6s); }
+    .ar-route.run .ar-dot { border-color:var(--accent); color:var(--accent); box-shadow:0 0 14px rgba(255,104,62,.35); }
+    .ar-stop b { display:block; margin-top:12px; font-size:.92rem; font-weight:600; color:rgba(255,255,255,.55); transition:color .35s ease; transition-delay:calc(var(--i) * .6s); }
+    .ar-route.run .ar-stop b { color:#fff; }
+    @media (max-width:760px) {
+      .ar-groups { display:none; }
+      .ar-route { grid-template-columns:1fr; row-gap:22px; max-width:320px; margin:0 auto; }
+      .ar-track { left:17px; right:auto; top:18px; bottom:18px; width:2px; height:auto; }
+      .ar-track i { width:100%; height:0; transition:height 3s linear; }
+      .ar-route.run .ar-track i { height:100%; width:100%; }
+      .ar-stop { display:flex; align-items:center; gap:16px; text-align:left; padding:0; }
+      .ar-stop b { margin-top:0; }
+    }
+    @media (prefers-reduced-motion: reduce) { .ar-track i, .ar-dot, .ar-stop b { transition:none !important; } }
   </style>
 </head>
 <body class="has-urgency-bar">
   <a href="#apply" onclick="return goApply()" class="urgency-bar" id="urgency-bar" style="display:block;cursor:pointer;">
-    <span class="urgency-text">Applications open</span> &middot; Watch the video
+    <span class="urgency-text">Applications open</span> &middot; Apply for Rise
     <button class="urgency-bar-close" id="urgency-bar-close" aria-label="Dismiss">&times;</button>
   </a>
   <header class="site-header" id="site-header">
     <div class="site-header-inner">
       <a class="header-logo header-brand" href="/homepage-v9/" title="Rise"><img src="../assets/logo.png" alt="Rise" style="width:36px;height:36px;border-radius:7px;"><span>Rise</span></a>
-      <a class="header-cta" href="#apply" onclick="return goApply(true)">Watch the video</a>
+      <a class="header-cta" href="#apply" onclick="return goApply()">Apply Now</a>
     </div>
   </header>
 
@@ -1374,18 +1351,33 @@
           </div>
         </div>
         <div class="v5-media">
-          <button type="button" class="w9-thumb" onclick="return goApply(true)" aria-label="Watch the video: fill in your details first">
-            <img src="../assets/Pages/Core/vsl-v9/core-vsl-v9.jpg" alt="" width="1280" height="720">
-            <span class="w9-thumb-play"><svg viewBox="0 0 80 80" fill="none" aria-hidden="true"><circle cx="40" cy="40" r="38" fill="rgba(255,104,62,0.92)"/><polygon points="32,24 60,40 32,56" fill="#0a0a0a"/></svg></span>
-            <span class="w9-thumb-lock"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Click to watch the video</span>
-          </button>
-          <div class="v5-video-cap"><span class="v5-live"><b class="v5-glow">Free video:</b>&nbsp;how Rise works</span></div>
+          <div class="v5-video-shell">
+            <div class="vsl-player" id="core-vsl-player">
+              <video id="core-vsl-video" playsinline webkit-playsinline disablepictureinpicture controlslist="nofullscreen nodownload noremoteplayback" preload="metadata" poster="../assets/Pages/Core/vsl-v9/core-vsl-v9.jpg">
+                <source src="../assets/Pages/Core/vsl-v9/core-vsl-v11.mp4" type="video/mp4">
+              </video>
+              <div class="vsl-sound-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="m22 9-6 6"/><path d="m16 9 6 6"/></svg><span>Tap for sound</span></div>
+              <div class="vsl-play-overlay" id="core-vsl-overlay">
+                <svg viewBox="0 0 80 80" fill="none"><circle cx="40" cy="40" r="38" fill="rgba(255,104,62,0.9)"/><polygon points="32,24 60,40 32,56" fill="#0a0a0a"/></svg>
+              </div>
+              <div class="vsl-progress-wrap"><div class="vsl-progress-bar" id="core-vsl-progress"></div></div>
+              <div class="vsl-controls" id="core-vsl-controls">
+                <button type="button" class="vsl-ctrl vsl-back" data-act="back" aria-label="Rewind 10 seconds"><svg viewBox="0 0 24 24" fill="none"><path d="M12 4.5a7.5 7.5 0 1 1-7.5 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M12 1.5 8.5 4.5 12 7.5z" fill="currentColor"/><text x="12" y="15.4" text-anchor="middle" font-size="8.5" font-weight="700" font-family="inherit" fill="currentColor">10</text></svg></button>
+                <div class="vsl-ctrl vsl-vol" aria-label="Volume"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg><input type="range" id="core-vsl-vol" min="0" max="1" step="0.05" value="1" aria-label="Volume"></div>
+              </div>
+            </div>
+          </div>
+          <div class="v5-video-cap"><span class="v5-live"><b class="v5-glow">Watch first:</b>&nbsp;How Rise works</span></div>
         </div>
       </div>
 
-      <div class="v5-apply-wrap ac-hero-cta">
-        <button type="button" class="v5-btn" onclick="return goApply(true)">Watch the video <span aria-hidden="true">&rarr;</span></button>
-        <p class="form-note">Free &middot; Instant access &middot; Takes less than 60 seconds</p>
+      <div class="v5-apply-wrap">
+        <div class="apply-card" id="apply">
+          <div class="apply-top"><span>Apply for Rise</span><button type="button" class="apply-back" id="apply-back" hidden>&larr; Back</button></div>
+          <div class="apply-bar" id="apply-progress" role="progressbar" aria-label="Application progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="15"><i></i></div>
+          <div id="apply-body"></div>
+        </div>
+        <p class="form-note">Takes 60 seconds &middot; No payment required</p>
       </div>
 
       <div class="v5-stats">
@@ -1457,7 +1449,7 @@
             <div class="v9-card-guar"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>Or we keep helping you for free until you do.</div>
             <p>Turn your loops into finished, release-ready tracks. Production, mixing and the fundamentals, with weekly coaching.</p>
             <ul><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ff683e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>One live session a week</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ff683e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Feedback on your tracks</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ff683e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Music fundamentals</span></li></ul>
-            <span class="hp4-path-btn">Watch the video <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+            <span class="hp4-path-btn">Apply for Rise <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
           </div>
         </a>
         <a class="hp4-path hp4-path--core" href="#apply" onclick="return goApply(true)">
@@ -1468,7 +1460,7 @@
             <div class="v9-card-guar"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>Or we keep helping you for free until you do.</div>
             <p>Build your profile, releases, network and bookings, with weekly accountability and direct access to the industry.</p>
             <ul><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ff683e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Weekly live sessions</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ff683e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Feedback on your artist career</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ff683e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Community + industry access</span></li></ul>
-            <span class="hp4-path-btn">Watch the video <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+            <span class="hp4-path-btn">Apply for Rise <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
           </div>
         </a>
       </div>
@@ -1479,66 +1471,14 @@
   <!-- ══════════════════════════════════════════════
        The method: Anatomy of Sound + Industry Code
        ══════════════════════════════════════════════ -->
-<section style="padding:5rem 20px;">
-  <div class="ac-method-wide" style="max-width:1000px;margin:0 auto;">
-    <div style="font-size:0.7rem;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--accent);margin-bottom:14px;text-align:center;">The method</div>
-    <h2 style="font-size:clamp(1.6rem,3.5vw,2.4rem);font-weight:700;letter-spacing:-0.02em;text-align:center;margin-bottom:0.75rem;">The Anatomy of Sound &amp; The Industry&nbsp;Code.</h2>
-    <p style="text-align:center;color:var(--muted);max-width:58ch;margin:0 auto 3rem;font-size:0.95rem;">First you learn to finish your music. Then you build the career around it. Each path follows its own three-phase method, and you start where you are now.</p>
-    <div class="ac-method-row">
-    <div class="ac-method-group">
-      <div class="ac-method-label"><span>Base</span><b>The Anatomy of Sound</b></div>
-    <div class="lp-grid">
-      <div class="lp-step">
-        <div style="width:40px;height:40px;margin:0 auto 10px;border-radius:10px;background:rgba(255,104,62,0.1);display:flex;align-items:center;justify-content:center;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M2 12.0001L11.6422 16.8212C11.7734 16.8868 11.839 16.9196 11.9078 16.9325C11.9687 16.9439 12.0313 16.9439 12.0922 16.9325C12.161 16.9196 12.2266 16.8868 12.3578 16.8212L22 12.0001M2 17.0001L11.6422 21.8212C11.7734 21.8868 11.839 21.9196 11.9078 21.9325C11.9687 21.9439 12.0313 21.9439 12.0922 21.9325C12.161 21.9196 12.2266 21.8868 12.3578 21.8212L22 17.0001M2 7.00006L11.6422 2.17895C11.7734 2.11336 11.839 2.08056 11.9078 2.06766C11.9687 2.05622 12.0313 2.05622 12.0922 2.06766C12.161 2.08056 12.2266 2.11336 12.3578 2.17895L22 7.00006L12.3578 11.8212C12.2266 11.8868 12.161 11.9196 12.0922 11.9325C12.0313 11.9439 11.9687 11.9439 11.9078 11.9325C11.839 11.9196 11.7734 11.8868 11.6422 11.8212L2 7.00006Z" stroke="#ff683e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-        <span style="font-size:0.65rem;font-weight:700;color:var(--accent);letter-spacing:0.1em;display:block;margin-bottom:8px;">PHASE 1</span>
-        <span style="font-size:1rem;font-weight:700;display:block;margin-bottom:10px;">Build the foundation</span>
-        <p style="color:var(--muted);font-size:0.85rem;line-height:1.55;">Groove, bassline, chords and sound design in your own project.</p>
-      </div>
-      <div class="lp-connector"></div>
-      <div class="lp-step">
-        <div style="width:40px;height:40px;margin:0 auto 10px;border-radius:10px;background:rgba(255,104,62,0.1);display:flex;align-items:center;justify-content:center;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M9 18V6.35537C9 5.87383 9 5.63306 9.0876 5.43778C9.16482 5.26565 9.28917 5.11887 9.44627 5.0144C9.62449 4.89588 9.86198 4.8563 10.337 4.77714L19.137 3.31047C19.7779 3.20364 20.0984 3.15023 20.3482 3.243C20.5674 3.32441 20.7511 3.48005 20.8674 3.68286C21 3.91398 21 4.23889 21 4.8887V16M9 18C9 19.6568 7.65685 21 6 21C4.34315 21 3 19.6568 3 18C3 16.3431 4.34315 15 6 15C7.65685 15 9 16.3431 9 18ZM21 16C21 17.6568 19.6569 19 18 19C16.3431 19 15 17.6568 15 16C15 14.3431 16.3431 13 18 13C19.6569 13 21 14.3431 21 16Z" stroke="#ff683e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-        <span style="font-size:0.65rem;font-weight:700;color:var(--accent);letter-spacing:0.1em;display:block;margin-bottom:8px;">PHASE 2</span>
-        <span style="font-size:1rem;font-weight:700;display:block;margin-bottom:10px;">From loop to track</span>
-        <p style="color:var(--muted);font-size:0.85rem;line-height:1.55;">Arrangement, transitions and energy from intro to outro.</p>
-      </div>
-      <div class="lp-connector"></div>
-      <div class="lp-step">
-        <div style="width:40px;height:40px;margin:0 auto 10px;border-radius:10px;background:rgba(255,104,62,0.1);display:flex;align-items:center;justify-content:center;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M7.96668 14.7219L7 22L11.5884 19.247C11.7381 19.1572 11.8129 19.1123 11.8928 19.0947C11.9634 19.0792 12.0366 19.0792 12.1072 19.0947C12.1871 19.1123 12.2619 19.1572 12.4116 19.247L17 22L16.0343 14.7212M19 9C19 12.866 15.866 16 12 16C8.13401 16 5 12.866 5 9C5 5.13401 8.13401 2 12 2C15.866 2 19 5.13401 19 9Z" stroke="#ff683e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-        <span style="font-size:0.65rem;font-weight:700;color:var(--accent);letter-spacing:0.1em;display:block;margin-bottom:8px;">PHASE 3</span>
-        <span style="font-size:1rem;font-weight:700;display:block;margin-bottom:10px;">Finish your track</span>
-        <p style="color:var(--muted);font-size:0.85rem;line-height:1.55;">Mix, master and learn when your track is ready.</p>
-      </div>
-    </div>
-    </div>
-    <div class="ac-bridge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>then</div>
-    <div class="ac-method-group ac-method-group--core">
-      <div class="ac-method-label"><span>Core</span><b>The Industry Code</b></div>
-    <div class="lp-grid">
-      <div class="lp-step">
-        <div style="width:40px;height:40px;margin:0 auto 10px;border-radius:10px;background:rgba(255,104,62,0.1);display:flex;align-items:center;justify-content:center;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M2 12.0001L11.6422 16.8212C11.7734 16.8868 11.839 16.9196 11.9078 16.9325C11.9687 16.9439 12.0313 16.9439 12.0922 16.9325C12.161 16.9196 12.2266 16.8868 12.3578 16.8212L22 12.0001M2 17.0001L11.6422 21.8212C11.7734 21.8868 11.839 21.9196 11.9078 21.9325C11.9687 21.9439 12.0313 21.9439 12.0922 21.9325C12.161 21.9196 12.2266 21.8868 12.3578 21.8212L22 17.0001M2 7.00006L11.6422 2.17895C11.7734 2.11336 11.839 2.08056 11.9078 2.06766C11.9687 2.05622 12.0313 2.05622 12.0922 2.06766C12.161 2.08056 12.2266 2.11336 12.3578 2.17895L22 7.00006L12.3578 11.8212C12.2266 11.8868 12.161 11.9196 12.0922 11.9325C12.0313 11.9439 11.9687 11.9439 11.9078 11.9325C11.839 11.9196 11.7734 11.8868 11.6422 11.8212L2 7.00006Z" stroke="#ff683e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-        <span style="font-size:0.65rem;font-weight:700;color:var(--accent);letter-spacing:0.1em;display:block;margin-bottom:8px;">PHASE 4</span>
-        <span style="font-size:1rem;font-weight:700;display:block;margin-bottom:10px;">Sound and story</span>
-        <p style="color:var(--muted);font-size:0.85rem;line-height:1.55;">Define your sound, your story and the line-ups you fit.</p>
-      </div>
-      <div class="lp-connector"></div>
-      <div class="lp-step">
-        <div style="width:40px;height:40px;margin:0 auto 10px;border-radius:10px;background:rgba(255,104,62,0.1);display:flex;align-items:center;justify-content:center;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M21 18V12C21 7.02944 16.9706 3 12 3C7.02944 3 3 7.02944 3 12V18M5.5 21C4.11929 21 3 19.8807 3 18.5V16.5C3 15.1193 4.11929 14 5.5 14C6.88071 14 8 15.1193 8 16.5V18.5C8 19.8807 6.88071 21 5.5 21ZM18.5 21C17.1193 21 16 19.8807 16 18.5V16.5C16 15.1193 17.1193 14 18.5 14C19.8807 14 21 15.1193 21 16.5V18.5C21 19.8807 19.8807 21 18.5 21Z" stroke="#ff683e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-        <span style="font-size:0.65rem;font-weight:700;color:var(--accent);letter-spacing:0.1em;display:block;margin-bottom:8px;">PHASE 5</span>
-        <span style="font-size:1rem;font-weight:700;display:block;margin-bottom:10px;">Your artist profile</span>
-        <p style="color:var(--muted);font-size:0.85rem;line-height:1.55;">Photos, bio, socials, your best tracks and a DJ mix.</p>
-      </div>
-      <div class="lp-connector"></div>
-      <div class="lp-step">
-        <div style="width:40px;height:40px;margin:0 auto 10px;border-radius:10px;background:rgba(255,104,62,0.1);display:flex;align-items:center;justify-content:center;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M9 18V6.35537C9 5.87383 9 5.63306 9.0876 5.43778C9.16482 5.26565 9.28917 5.11887 9.44627 5.0144C9.62449 4.89588 9.86198 4.8563 10.337 4.77714L19.137 3.31047C19.7779 3.20364 20.0984 3.15023 20.3482 3.243C20.5674 3.32441 20.7511 3.48005 20.8674 3.68286C21 3.91398 21 4.23889 21 4.8887V16M9 18C9 19.6568 7.65685 21 6 21C4.34315 21 3 19.6568 3 18C3 16.3431 4.34315 15 6 15C7.65685 15 9 16.3431 9 18ZM21 16C21 17.6568 19.6569 19 18 19C16.3431 19 15 17.6568 15 16C15 14.3431 16.3431 13 18 13C19.6569 13 21 14.3431 21 16Z" stroke="#ff683e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-        <span style="font-size:0.65rem;font-weight:700;color:var(--accent);letter-spacing:0.1em;display:block;margin-bottom:8px;">PHASE 6</span>
-        <span style="font-size:1rem;font-weight:700;display:block;margin-bottom:10px;">Getting booked</span>
-        <p style="color:var(--muted);font-size:0.85rem;line-height:1.55;">Find promoters and festivals and do your own outreach.</p>
-      </div>
-    </div>
-    </div>
-    </div>
+<section class="section am-sec" id="method">
+  <div class="section-inner ar-inner">
+    <div class="section-eyebrow" style="text-align:center;">The method</div>
+    <h2 class="section-heading" style="text-align:center;">The Anatomy of Sound &amp; The Industry&nbsp;Code.</h2>
+    <div class="ar-groups"><span>Base &middot; The Anatomy of Sound</span><span>Core &middot; The Industry Code</span></div>
+    <div class="ar-route" id="ar-route"><div class="ar-track"><i></i></div><div class="ar-stop" style="--i:0"><span class="ar-dot">1</span><b>The foundation</b></div><div class="ar-stop" style="--i:1"><span class="ar-dot">2</span><b>From loop to track</b></div><div class="ar-stop" style="--i:2"><span class="ar-dot">3</span><b>Finish your track</b></div><div class="ar-stop" style="--i:3"><span class="ar-dot">4</span><b>Sound and story</b></div><div class="ar-stop" style="--i:4"><span class="ar-dot">5</span><b>Your artist profile</b></div><div class="ar-stop" style="--i:5"><span class="ar-dot">6</span><b>Getting booked</b></div></div>
     <div class="v5-mid-cta">
-      <a class="v5-btn" href="#apply" onclick="return goApply()">Watch the video <span aria-hidden="true">&rarr;</span></a>
+      <a class="v5-btn" href="#apply" onclick="return goApply()">Apply for Rise <span aria-hidden="true">&rarr;</span></a>
       <p>Takes 60 seconds &middot; No payment required</p>
     </div>
   </div>
@@ -1666,39 +1606,11 @@
       <h2>Ninety days pass either way. Spend them&nbsp;building.</h2>
       <p>Whether you want to finish your tracks or get booked, Rise gives you the coaching, structure and people to get there.</p>
       <a href="#apply" onclick="return goApply()" class="hero-cta">
-        Watch the video
+        Apply Now
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
       </a>
     </div>
   </section>
-
-  <!-- opt-in pop-up: opens from every "Watch the video" button and the video thumbnail -->
-  <div class="ac-modal" id="ac-modal" hidden>
-    <div class="ac-modal-backdrop" data-close></div>
-    <div class="ac-modal-box" role="dialog" aria-modal="true" aria-label="Watch the video">
-      <button type="button" class="ac-modal-x" data-close aria-label="Close">&times;</button>
-      <div class="apply-card" id="apply">
-          <div class="apply-top"><span>Watch the video</span></div>
-          <div class="apply-bar" aria-hidden="true"><i style="width:50%"></i></div>
-          <div id="optin-body">
-            <h2 class="apply-q">Get instant access</h2>
-            <p class="apply-help">Fill in your details and the video opens right away.</p>
-            <form class="form-step" id="optin-form" novalidate>
-              <div class="form-row">
-                <input type="text" name="name" placeholder="Your full name" autocomplete="name" required>
-                <input type="email" name="email" placeholder="you@example.com" autocomplete="email" required>
-                <input type="tel" name="phone" placeholder="WhatsApp number (incl. country code)" autocomplete="tel" required>
-                <input type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
-                <label class="apply-consent"><input type="checkbox" name="consent" required><span>I agree that Rise Artist Academy may contact me by email, phone and WhatsApp using the information I provide.</span></label>
-              </div>
-              <p class="slot-err" id="optin-err" hidden></p>
-              <button type="submit" class="btn-continue">Watch the video &rarr;</button>
-            </form>
-          </div>
-        </div>
-        <p class="form-note">Takes less than 60 seconds &middot; We never sell your details</p>
-    </div>
-  </div>
 
   <footer class="footer">
     &copy; 2026 &middot; Rise Artist Academy &middot; Recode Operations B.V. &middot; All rights reserved.
@@ -1776,44 +1688,198 @@
     })();
 
 
-    // ── Opt-in: save the details, then open the video + booking page ──
+    // ── Embedded application form: genre → commitment → contact details ──
     (function() {
-      var f = document.getElementById("optin-form"); if (!f) return;
-      var err = document.getElementById("optin-err");
-      var ph = f.querySelector('[name="phone"]');
-      ph.addEventListener("focus", function() { if (!ph.value && window._dialCode) ph.value = window._dialCode; });
-      f.addEventListener("submit", function(e) {
-        e.preventDefault();
-        var fd = new FormData(f);
-        if (fd.get("website")) return; // bot
-        var name = String(fd.get("name") || "").trim(), email = String(fd.get("email") || "").trim(), phone = String(fd.get("phone") || "").trim();
-        var msg = !name ? "Please fill in your name." : !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? "Please fill in a valid email address." :
-          phone.replace(/\D/g, "").length < 8 ? "Please fill in your WhatsApp number, including country code." : !fd.get("consent") ? "Please tick the box so we can send you the video." : "";
-        if (msg) { err.textContent = msg; err.hidden = false; return; }
-        err.hidden = true;
-        try { localStorage.setItem("rise_academy_lead", JSON.stringify({ name: name, email: email, phone: phone, t: Date.now() })); } catch (x) {}
-        try { if (window.fbq) fbq("track", "Lead"); } catch (x) {}
-        // TODO (live): send the lead to GHL here (webhook / edge function) before redirecting.
-        var btn = f.querySelector(".btn-continue"); btn.disabled = true; btn.innerHTML = "Opening the video&hellip;";
-        window.location.href = "/academy-watch-v9/?n=" + encodeURIComponent(name.split(" ")[0]);
-      });
+      var PROGRAM = "academy", LABEL = "Rise";
+      var GENRES = ["House / Afro House", "Techno", "Trance", "EDM", "Drum & Bass", "Hip-Hop / R&B / Afro Beats", "Pop / Singer-Songwriter / Other"];
+      // Q1: make it impossible to miss that this is a coaching program
+      var COACH_T = "Are you looking to join a coaching program?";
+      var COACH_Q = "Rise is a coaching program with live classes, feedback on your music and career, and accountability.";
+      var COACHES = ["Yes, I want coaching to grow as an artist.", "No, I'm looking for a label or agency."];
+      // Q3: timing (separate from money)
+      var TIME_T = "When do you want to get started?";
+      var TIME_Q = "If Rise is a fit for you, how soon do you want to join and secure your spot?";
+      var TIMES = ["Right away", "Within a week", "In two weeks or more"];
+      var QUAL_TIMES = 2; // first N timing answers may book a call
+      // Q4: money (separate from time)
+      var MONEY_T = "Are you able to invest in your development right now?";
+      var MONEY_Q = "Rise programs are a <b style=\"color:#fff;font-weight:600\">low four-figure investment</b>. Payment plans available.";
+      var MONEYS = ["Yes, I can invest right now.", "Yes, with a payment plan.", "No, not right now."];
+      var AREAS = ["Getting started and the fundamentals", "Finishing tracks (arrangement, mixing, mastering)", "Sound design and finding my own sound", "Releasing, branding and growing as an artist", "All of the above", "I don't need to improve"];
+      var STEPS = [{ key: "coach", t: COACH_T, q: COACH_Q, o: COACHES }, { key: "genre", t: "What is your main music genre?", q: "Select the genre you primarily produce or want to produce.", o: GENRES },
+                   { key: "area", t: "What is the main area you'd like to improve in your music production right now?", q: "", o: AREAS },
+                   { key: "goal", type: "text", t: "Where do you want to be in 12 months with your music?", q: "A few sentences is enough. This helps us prepare your call." },
+                   { key: "timing", t: TIME_T, q: TIME_Q, o: TIMES }, { key: "money", t: MONEY_T, q: MONEY_Q, o: MONEYS }];
+      var st = { step: 0, coach: "", genre: "", area: "", goal: "", timing: "", money: "", name: "", phone: "", email: "" };
+      var body = document.getElementById("apply-body"), back = document.getElementById("apply-back");
+      var barWrap = document.getElementById("apply-progress"), bar = barWrap.querySelector("i");
+      function ix(list, v) { return list.indexOf(v); }
+      function qualifies() { return ix(COACHES, st.coach) === 0 && ix(AREAS, st.area) > -1 && ix(AREAS, st.area) < AREAS.length - 1 && ix(GENRES, st.genre) > -1 && ix(GENRES, st.genre) < 5 &&
+        ix(TIMES, st.timing) > -1 && ix(TIMES, st.timing) < QUAL_TIMES && ix(MONEYS, st.money) > -1 && ix(MONEYS, st.money) < 2; }
+      function decided() { return !!(st.coach && st.genre && st.area && st.timing && st.money); }
+      function totalSteps() { return (!decided() || qualifies()) ? STEPS.length + 2 : STEPS.length + 1; }
+      // front-loaded progress: big jump early, smaller steps near the end
+      function pct() { var P = totalSteps() === STEPS.length + 2 ? [14, 28, 40, 52, 62, 72, 84, 94] : [14, 28, 42, 56, 68, 80, 92]; return P[Math.min(st.step, P.length - 1)]; }
+      var BOOK_API = "https://rnegaikmtgcjyyykqocp.supabase.co/functions/v1/rise-booking";
+      var FALLBACK_URL = "https://book.riseartistacademy.com/widget/booking/aS4pjz9Hwf96QGdEhatG";
+      var TZ = (function(){ try { return Intl.DateTimeFormat().resolvedOptions().timeZone || "Europe/Amsterdam"; } catch(e) { return "Europe/Amsterdam"; } })();
+      var slotsP = null, slots = null, slotDay = "", slotTime = "", slotAck = false, slotShow = true;
+      function loadSlots(force) {
+        if (slotsP && !force) return slotsP;
+        slotsP = fetch(BOOK_API + "?tz=" + encodeURIComponent(TZ)).then(function(r) { return r.json(); }).then(function(j) {
+          if (!j || !j.ok) throw new Error((j && j.error) || "slots"); slots = j.slots || {}; return slots;
+        }).catch(function(e) { slotsP = null; throw e; });
+        return slotsP;
+      }
+      if (!body) return;
+      function esc(t) { return String(t).replace(/[&<>"]/g, function(c) { return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
+      function choice(title, help, opts, key) {
+        return '<h2 class="apply-q">' + title + '</h2>' + (help ? '<p class="apply-help">' + help + '</p>' : '<div style="height:12px"></div>') +
+          '<div class="options">' + opts.map(function(o, i) {
+            return '<button type="button" class="option' + (st[key] === o ? ' selected' : '') + '" data-v="' + esc(o) + '"><span class="letter">' + String.fromCharCode(65 + i) + '.</span><span class="text">' + esc(o) + '</span></button>';
+          }).join('') + '</div>';
+      }
+      function render() {
+        back.hidden = st.step === 0;
+        var P = pct(); bar.style.width = P + "%"; barWrap.setAttribute("aria-valuenow", P);
+        if (st.step < STEPS.length && STEPS[st.step].type === "text") {
+          var T = STEPS[st.step];
+          body.innerHTML = '<h2 class="apply-q">' + T.t + '</h2><p class="apply-help">' + T.q + '</p>' +
+            '<form class="form-step" id="text-form"><textarea name="v" rows="4" maxlength="600" required placeholder="Type your answer here">' + esc(st[T.key]) + '</textarea>' +
+            '<button type="submit" class="btn-continue">Continue &rarr;</button></form>';
+          document.getElementById("text-form").addEventListener("submit", function(e) {
+            e.preventDefault(); var v = String(new FormData(e.target).get("v") || "").trim();
+            if (v.length < 3) { e.target.querySelector("textarea").focus(); return; }
+            st[T.key] = v; st.step++; render();
+          });
+          return;
+        } else if (st.step < STEPS.length) {
+          var S = STEPS[st.step];
+          body.innerHTML = choice(S.t, S.q, S.o, S.key);
+          if (S.key === "genre") {
+          // mobile: genre list scrolls inside the card so the form stays compact
+            var ol = body.querySelector(".options"); ol.classList.add("v7-scroll");
+            var wrap = document.createElement("div"); wrap.className = "v7-scrollwrap"; ol.parentNode.insertBefore(wrap, ol); wrap.appendChild(ol);
+            var hint = document.createElement("button"); hint.type = "button"; hint.className = "v7-hint";
+            hint.innerHTML = "Scroll for more genres <svg viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m6 9 6 6 6-6\"/></svg>";
+            hint.addEventListener("click", function () { ol.scrollBy({ top: 120, behavior: "smooth" }); });
+            wrap.appendChild(hint);
+            ol.addEventListener("scroll", function () { var end = ol.scrollTop + ol.clientHeight >= ol.scrollHeight - 4; wrap.classList.toggle("end", end); }, { passive: true });
+            // small nudge so people see the list moves
+            if (matchMedia("(max-width:900px)").matches && !matchMedia("(prefers-reduced-motion: reduce)").matches && !window._v7nudged) {
+              window._v7nudged = true;
+              var io = new IntersectionObserver(function (en) { if (en[0].isIntersecting) { io.disconnect();
+                setTimeout(function () { ol.scrollTo({ top: 46, behavior: "smooth" }); setTimeout(function () { ol.scrollTo({ top: 0, behavior: "smooth" }); }, 650); }, 600); } }, { threshold: .6 });
+              io.observe(ol);
+            }
+          }
+        } else if (st.step === STEPS.length) {
+          if (qualifies()) loadSlots().catch(function(){}); // warm up the calendar while they type
+          body.innerHTML = '<h2 class="apply-q">Where can we reach you?</h2><p class="apply-help">Almost there. The Rise team uses your details and answers to follow up on your application.</p>' +
+            '<form class="form-step" id="apply-form"><div class="form-row">' +
+            '<input type="text" name="name" placeholder="Your full name" autocomplete="name" required value="' + esc(st.name) + '">' +
+            '<input type="tel" name="phone" placeholder="WhatsApp number (incl. country code)" autocomplete="tel" required value="' + esc(st.phone || (window._dialCode || "")) + '">' +
+            '<input type="email" name="email" placeholder="you@example.com" autocomplete="email" required value="' + esc(st.email) + '">' +
+            '<label class="apply-consent"><input type="checkbox" name="consent" required><span>I agree that Rise Artist Academy may contact me by email, phone and WhatsApp using the information I provide.</span></label>' +
+            '</div><button type="submit" class="btn-continue">' + (qualifies() ? 'Choose your call time &rarr;' : 'Send my application &rarr;') + '</button></form>';
+          document.getElementById("apply-form").addEventListener("submit", function(e) {
+            e.preventDefault();
+            var fd = new FormData(e.target);
+            st.name = fd.get("name"); st.phone = fd.get("phone"); st.email = fd.get("email");
+            if (!qualifies()) { renderDone(); return; }
+            st.step = STEPS.length + 1; render();
+          });
+          return;
+        } else {
+          renderSlots();
+          return;
+        }
+        body.querySelectorAll(".option").forEach(function(b) {
+          b.addEventListener("click", function() {
+            var key = STEPS[st.step].key; st[key] = b.getAttribute("data-v");
+            body.querySelectorAll(".option").forEach(function(x) { x.classList.remove("selected"); });
+            b.classList.add("selected");
+            setTimeout(function() { if (key === "coach" && ix(COACHES, st.coach) !== 0) { renderNotCoaching(); return; } st.step++; render(); }, 200);
+          });
+        });
+      }
+      function renderNotCoaching() {
+        bar.style.width = "100%"; barWrap.setAttribute("aria-valuenow", 100); back.hidden = false;
+        body.innerHTML = '<h2 class="apply-q">Thanks for letting us know</h2><p class="apply-help">Rise is a coaching program, so we are not the right fit if you are looking for a label or agency. Did you click the wrong answer? Use Back to change it.</p>';
+      }
+      function renderDone() {
+        // Demo only: in the live site this is where the intake webhook fires (nurture by email). Not sent anywhere from this prototype.
+        bar.style.width = "100%"; barWrap.setAttribute("aria-valuenow", 100); back.hidden = true;
+        var later = ix(TIMES, st.timing) >= QUAL_TIMES || ix(MONEYS, st.money) >= 2;
+        body.innerHTML = '<h2 class="apply-q">Thanks, ' + esc(String(st.name).split(" ")[0]) + '</h2><p class="apply-help">' +
+          (later ? 'It sounds like now is not the right moment yet. We will keep you posted by email, so you are ready when you are.' : 'We received your application and will follow up by email.') + '</p>';
+      }
+      // Bookable window: the next 3 working days from now (weekend skipped), never within 4 hours of the call
+      function cutoff() { var d = new Date(), n = 0; while (n < 3) { d = new Date(d.getTime() + 864e5); var w = d.getDay(); if (w !== 0 && w !== 6) n++; } return d.getTime(); }
+      function inWindow(sl) { var c = cutoff(), soon = Date.now() + 4 * 3600e3, out = {}; Object.keys(sl).forEach(function(k) { var t = (sl[k] || []).filter(function(x) { var ts = new Date(x).getTime(); return ts <= c && ts >= soon; }); if (t.length) out[k] = t; }); return out; }
+      function renderSlots(msg) {
+        body.innerHTML = '<h2 class="apply-q">Pick a time for your call</h2><p class="apply-help">A free 30-minute introduction call with the Rise team. Choose what suits you.</p>' +
+          '<div id="slot-ui"><div class="slot-days">' + '<div class="slot-skel" style="flex:0 0 68px"></div>'.repeat(5) + '</div><div class="slot-skel" style="height:120px"></div></div>';
+        loadSlots().then(function(all) {
+          var sl = inWindow(all);
+          var days = Object.keys(sl).sort();
+          var ui = document.getElementById("slot-ui"); if (!ui) return;
+          if (!days.length) { ui.innerHTML = '<p class="slot-msg">No times available right now. <a href="' + FALLBACK_URL + '" target="_blank" rel="noopener">Open the booking page</a> or we will reach out on WhatsApp.</p>'; return; }
+          if (!slotDay || days.indexOf(slotDay) < 0) { slotDay = days[0]; slotTime = ""; }
+          var dayBtns = days.map(function(d) {
+            var dt = new Date(d + "T12:00:00");
+            return '<button type="button" class="slot-day' + (d === slotDay ? ' on' : '') + '" data-d="' + d + '"><small>' + dt.toLocaleDateString("en-GB", { weekday: "short" }) + '</small><b>' + dt.getDate() + '</b><small>' + dt.toLocaleDateString("en-GB", { month: "short" }) + '</small></button>';
+          }).join("");
+          var times = (sl[slotDay] || []).map(function(t) {
+            var lbl = new Date(t).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: TZ });
+            return '<button type="button" class="slot-time' + (t === slotTime ? ' on' : '') + '" data-t="' + esc(t) + '">' + lbl + '</button>';
+          }).join("");
+          ui.innerHTML = '<div class="slot-days">' + dayBtns + '</div><div class="slot-times">' + times + '</div>' +
+            '<p class="slot-tz">Times shown in your timezone (' + esc(TZ.replace(/_/g, " ")) + ')</p>' + (msg ? '<p class="slot-err">' + esc(msg) + '</p>' : '') +
+            '<input type="text" name="website" id="slot-hp" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">' +
+            '<label class="apply-consent slot-ack"><input type="checkbox" id="slot-ack"' + (slotAck ? ' checked' : '') + '><span>I understand that Rise Artist Academy offers premium programs that require commitment, and I am genuinely interested in investing in my development as an artist.</span></label>' +
+            '<button type="button" class="btn-continue" id="slot-book"' + (slotTime && slotAck && slotShow ? '' : ' disabled') + '>' + (!slotTime ? 'Select a time' : (slotAck && slotShow ? 'Book my call &rarr;' : 'Tick the box to book')) + '</button>';
+          var on = ui.querySelector(".slot-day.on"); if (on && on.scrollIntoView) on.parentNode.scrollLeft = on.offsetLeft - on.parentNode.offsetLeft - 8;
+          ui.querySelectorAll(".slot-day").forEach(function(b) { b.addEventListener("click", function() { slotDay = b.getAttribute("data-d"); slotTime = ""; renderSlots(); }); });
+          ui.querySelectorAll(".slot-time").forEach(function(b) { b.addEventListener("click", function() { slotTime = b.getAttribute("data-t"); renderSlots(); }); });
+          function syncBook() { var bb = document.getElementById("slot-book"); var ok = slotAck && slotShow;
+            bb.disabled = !(slotTime && ok); bb.innerHTML = !slotTime ? "Select a time" : (ok ? "Book my call &rarr;" : "Tick the box to book"); }
+          document.getElementById("slot-ack").addEventListener("change", function(e) { slotAck = e.target.checked; syncBook(); });
+          document.getElementById("slot-book").addEventListener("click", book);
+        }).catch(function() {
+          var ui = document.getElementById("slot-ui");
+          if (ui) ui.innerHTML = '<p class="slot-msg">We could not load the calendar. <a href="#" id="slot-retry">Try again</a> or <a href="' + FALLBACK_URL + '" target="_blank" rel="noopener">open the booking page</a>.</p>';
+          var r = document.getElementById("slot-retry"); if (r) r.addEventListener("click", function(e) { e.preventDefault(); renderSlots(); });
+        });
+      }
+      function book() {
+        var btn = document.getElementById("slot-book"); if (!slotTime || !slotAck || !slotShow || !btn) return;
+        btn.disabled = true; btn.innerHTML = "Booking your call&hellip;";
+        fetch(BOOK_API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({
+          action: "book", name: st.name, email: st.email, phone: st.phone, genre: st.genre, commit: ("Start: " + st.timing + " | Invest: " + st.money).slice(0, 120), area: st.area, goal: st.goal,
+          program: PROGRAM, page: "academy-v9", commitmentAck: true, startTime: slotTime, tz: TZ, website: (document.getElementById("slot-hp") || {}).value || ""
+        }) }).then(function(r) { return r.json(); }).then(function(j) {
+          if (j && j.ok) {
+            bar.style.width = "100%"; barWrap.setAttribute("aria-valuenow", 100);
+            try { if (window.fbq) fbq("track", "Schedule"); } catch(e) {}
+            var p = new URLSearchParams(); p.set("name", st.name); p.set("start", j.startTime || slotTime); p.set("program", PROGRAM);
+            setTimeout(function() { window.location.href = "/preparation-v9/?" + p.toString(); }, 350);
+            return;
+          }
+          if (j && j.error === "slot_taken") { slotTime = ""; loadSlots(true).then(function() { renderSlots("That time was just taken. Please pick another one."); }, function() { renderSlots(); }); return; }
+          renderSlots("Something went wrong while booking. Please try again, or use the booking page.");
+        }).catch(function() { renderSlots("Something went wrong while booking. Please try again."); });
+      }
+      back.addEventListener("click", function() { if (st.step > 0) st.step--; render(); });
+      render();
     })();
 
     // All "Apply" buttons scroll back to the form
     function goApply() {
-      var m = document.getElementById("ac-modal"); if (!m) return false;
-      m.hidden = false; document.documentElement.classList.add("ac-modal-open");
-      requestAnimationFrame(function() { m.classList.add("on"); });
-      setTimeout(function() { var f = document.querySelector('#optin-form [name="name"]'); if (f) f.focus({ preventScroll: true }); }, 250);
+      var el = document.getElementById("apply");
+      if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
       return false;
     }
-    function closeApply() {
-      var m = document.getElementById("ac-modal"); if (!m || m.hidden) return;
-      m.classList.remove("on"); document.documentElement.classList.remove("ac-modal-open");
-      setTimeout(function() { m.hidden = true; }, 200);
-    }
-    document.addEventListener("click", function(e) { if (e.target.closest("[data-close]")) closeApply(); });
-    document.addEventListener("keydown", function(e) { if (e.key === "Escape") closeApply(); });
 
 
     // ── Core VSL Player: play/pause, 10s back + volume only (no seeking forward, no fullscreen) ──
@@ -1905,7 +1971,7 @@
 
     // ── v4: header "Apply Now" appears once the form has scrolled out of view ──
     (function() {
-      var form = document.querySelector('.ac-hero-cta');
+      var form = document.getElementById('apply');
       if (!form || !('IntersectionObserver' in window)) { document.body.classList.add('show-header-cta'); return; }
       new IntersectionObserver(function(entries) {
         var e = entries[0];
@@ -2065,6 +2131,15 @@
     t = setTimeout(function () { clear(); q[i].classList.add('on'); }, 450);
   }, 5500);
 })();
+</script>
+<script>
+  // method route: fill the line and light up the steps one by one when it comes into view
+  (function() {
+    var r = document.getElementById('ar-route'); if (!r) return;
+    if (!('IntersectionObserver' in window)) { r.classList.add('run'); return; }
+    var io = new IntersectionObserver(function(e) { if (e[0].isIntersecting) { r.classList.add('run'); io.disconnect(); } }, { threshold: .5 });
+    io.observe(r);
+  })();
 </script>
 </body>
 </html>
