@@ -1292,30 +1292,43 @@
     .am-list p { color:var(--muted); font-size:.88rem; line-height:1.5; margin:0; }
     .am-sec .v5-mid-cta { margin-top:2.25rem; }
     @media (max-width:800px) { .am-grid { grid-template-columns:1fr; } .am-col { padding:22px 20px 6px; } }
-    /* academy v9: method as one route that fills up step by step */
-    .ar-inner { max-width:1080px; margin:0 auto; }
-    .am-sec .section-heading { margin-bottom:2.25rem; }
-    .ar-groups { display:grid; grid-template-columns:1fr 1fr; gap:24px; margin-bottom:14px; font-size:.72rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); text-align:center; }
-    .ar-route { position:relative; display:grid; grid-template-columns:repeat(6,1fr); }
-    .ar-track { position:absolute; left:8.33%; right:8.33%; top:17px; height:2px; background:rgba(255,255,255,.14); border-radius:2px; overflow:hidden; }
-    .ar-track i { display:block; height:100%; width:0; background:var(--accent); transition:width 3s linear; }
-    .ar-route.run .ar-track i { width:100%; }
-    .ar-stop { position:relative; text-align:center; padding:0 6px; }
+    /* academy v9: method as one route that fills up step by step (two clear groups) */
+    .ar-inner { max-width:1120px; margin:0 auto; }
+    .am-sec .section-heading { margin-bottom:2.5rem; }
+    .ar-wrap { display:flex; align-items:stretch; gap:0; }
+    .ar-group { flex:1; min-width:0; border:1px solid var(--line); border-radius:16px; padding:20px 10px 24px; background:rgba(255,255,255,.02); }
+    .ar-head { text-align:center; font-size:.72rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:#fff; margin-bottom:20px; }
+    .ar-head span { display:inline-block; margin-right:8px; padding:3px 9px; border-radius:99px; border:1px solid rgba(255,104,62,.45); color:var(--accent); font-size:.64rem; }
+    .ar-then { flex:0 0 52px; display:flex; align-items:center; justify-content:center; color:rgba(255,255,255,.25); transition:color .4s ease; transition-delay:1.8s; }
+    .ar-then svg { width:22px; height:22px; }
+    .ar-wrap.run .ar-then { color:var(--accent); }
+    .ar-route { position:relative; display:grid; grid-template-columns:repeat(3,1fr); }
+    .ar-track { position:absolute; left:16.66%; right:16.66%; top:17px; height:2px; background:rgba(255,255,255,.14); border-radius:2px; overflow:hidden; }
+    .ar-track i { display:block; height:100%; width:0; background:var(--accent); transition:width 1.4s linear; }
+    .ar-core .ar-track i { transition-delay:2s; }
+    .ar-wrap.run .ar-track i { width:100%; }
+    .ar-stop { position:relative; text-align:center; padding:0 4px; }
     .ar-dot { position:relative; z-index:1; display:inline-grid; place-items:center; width:36px; height:36px; border-radius:50%; background:#161616; border:2px solid rgba(255,255,255,.22); color:rgba(255,255,255,.6); font-weight:700; font-size:.85rem;
-      transition:border-color .35s ease, color .35s ease, box-shadow .35s ease; transition-delay:calc(var(--i) * .6s); }
-    .ar-route.run .ar-dot { border-color:var(--accent); color:var(--accent); box-shadow:0 0 14px rgba(255,104,62,.35); }
-    .ar-stop b { display:block; margin-top:12px; font-size:.92rem; font-weight:600; color:rgba(255,255,255,.55); transition:color .35s ease; transition-delay:calc(var(--i) * .6s); }
-    .ar-route.run .ar-stop b { color:#fff; }
+      transition:border-color .35s ease, color .35s ease, box-shadow .35s ease; transition-delay:calc(var(--i) * .65s + (var(--i) / 3 - var(--i) / 3) * 0s); }
+    .ar-core .ar-dot, .ar-core .ar-stop b { transition-delay:calc(var(--i) * .65s + .3s); }
+    .ar-wrap.run .ar-dot { border-color:var(--accent); color:var(--accent); box-shadow:0 0 14px rgba(255,104,62,.35); }
+    .ar-stop b { display:block; margin-top:12px; font-size:.9rem; font-weight:600; color:rgba(255,255,255,.55); transition:color .35s ease; transition-delay:calc(var(--i) * .65s); }
+    .ar-wrap.run .ar-stop b { color:#fff; }
+    .ar-wrap.run .ar-core { border-color:rgba(255,104,62,.3); transition:border-color .4s ease 2.2s; }
     @media (max-width:760px) {
-      .ar-groups { display:none; }
-      .ar-route { grid-template-columns:1fr; row-gap:22px; max-width:320px; margin:0 auto; }
+      .ar-wrap { flex-direction:column; max-width:360px; margin:0 auto; }
+      .ar-group { padding:18px 18px 20px; }
+      .ar-head { text-align:left; margin-bottom:16px; }
+      .ar-then { flex:none; padding:12px 0; }
+      .ar-then svg { transform:rotate(90deg); }
+      .ar-route { grid-template-columns:1fr; row-gap:18px; }
       .ar-track { left:17px; right:auto; top:18px; bottom:18px; width:2px; height:auto; }
-      .ar-track i { width:100%; height:0; transition:height 3s linear; }
-      .ar-route.run .ar-track i { height:100%; width:100%; }
+      .ar-track i { width:100%; height:0; transition:height 1.4s linear; }
+      .ar-wrap.run .ar-track i { height:100%; width:100%; }
       .ar-stop { display:flex; align-items:center; gap:16px; text-align:left; padding:0; }
       .ar-stop b { margin-top:0; }
     }
-    @media (prefers-reduced-motion: reduce) { .ar-track i, .ar-dot, .ar-stop b { transition:none !important; } }
+    @media (prefers-reduced-motion: reduce) { .ar-track i, .ar-dot, .ar-stop b, .ar-then { transition:none !important; } }
   </style>
 </head>
 <body class="has-urgency-bar">
@@ -1353,8 +1366,8 @@
         <div class="v5-media">
           <div class="v5-video-shell">
             <div class="vsl-player" id="core-vsl-player">
-              <video id="core-vsl-video" playsinline webkit-playsinline disablepictureinpicture controlslist="nofullscreen nodownload noremoteplayback" preload="metadata" poster="../assets/Pages/Core/vsl-v9/core-vsl-v9.jpg">
-                <source src="../assets/Pages/Core/vsl-v9/core-vsl-v11.mp4" type="video/mp4">
+              <video id="core-vsl-video" playsinline webkit-playsinline disablepictureinpicture controlslist="nofullscreen nodownload noremoteplayback" preload="metadata" poster="../assets/Pages/Academy/vsl/vsl-academy-v1.jpg">
+                <source src="../assets/Pages/Academy/vsl/vsl-academy-v1.mp4" type="video/mp4">
               </video>
               <div class="vsl-sound-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="m22 9-6 6"/><path d="m16 9 6 6"/></svg><span>Tap for sound</span></div>
               <div class="vsl-play-overlay" id="core-vsl-overlay">
@@ -1377,7 +1390,7 @@
           <div class="apply-bar" id="apply-progress" role="progressbar" aria-label="Application progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="15"><i></i></div>
           <div id="apply-body"></div>
         </div>
-        <p class="form-note">Takes 60 seconds &middot; No payment required</p>
+        <p class="form-note"><strong>15 spots available per month</strong> &middot; Takes 60 seconds &middot; No payment required</p>
       </div>
 
       <div class="v5-stats">
@@ -1475,8 +1488,7 @@
   <div class="section-inner ar-inner">
     <div class="section-eyebrow" style="text-align:center;">The method</div>
     <h2 class="section-heading" style="text-align:center;">The Anatomy of Sound &amp; The Industry&nbsp;Code.</h2>
-    <div class="ar-groups"><span>Base &middot; The Anatomy of Sound</span><span>Core &middot; The Industry Code</span></div>
-    <div class="ar-route" id="ar-route"><div class="ar-track"><i></i></div><div class="ar-stop" style="--i:0"><span class="ar-dot">1</span><b>The foundation</b></div><div class="ar-stop" style="--i:1"><span class="ar-dot">2</span><b>From loop to track</b></div><div class="ar-stop" style="--i:2"><span class="ar-dot">3</span><b>Finish your track</b></div><div class="ar-stop" style="--i:3"><span class="ar-dot">4</span><b>Sound and story</b></div><div class="ar-stop" style="--i:4"><span class="ar-dot">5</span><b>Your artist profile</b></div><div class="ar-stop" style="--i:5"><span class="ar-dot">6</span><b>Getting booked</b></div></div>
+    <div class="ar-wrap" id="ar-route"><div class="ar-group ar-base"><div class="ar-head"><span>Base</span>The Anatomy of Sound</div><div class="ar-route"><div class="ar-track"><i></i></div><div class="ar-stop" style="--i:0"><span class="ar-dot">1</span><b>The foundation</b></div><div class="ar-stop" style="--i:1"><span class="ar-dot">2</span><b>From loop to track</b></div><div class="ar-stop" style="--i:2"><span class="ar-dot">3</span><b>Finish your track</b></div></div></div><div class="ar-then" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></div><div class="ar-group ar-core"><div class="ar-head"><span>Core</span>The Industry Code</div><div class="ar-route"><div class="ar-track"><i></i></div><div class="ar-stop" style="--i:3"><span class="ar-dot">4</span><b>Sound and story</b></div><div class="ar-stop" style="--i:4"><span class="ar-dot">5</span><b>Your artist profile</b></div><div class="ar-stop" style="--i:5"><span class="ar-dot">6</span><b>Getting booked</b></div></div></div></div>
     <div class="v5-mid-cta">
       <a class="v5-btn" href="#apply" onclick="return goApply()">Apply for Rise <span aria-hidden="true">&rarr;</span></a>
       <p>Takes 60 seconds &middot; No payment required</p>
