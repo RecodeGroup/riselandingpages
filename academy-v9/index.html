@@ -462,6 +462,9 @@
       aspect-ratio: 16/9;
       object-fit: cover;
     }
+    .vsl-player .vsl-thumb { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; pointer-events:none; z-index:1; transition:opacity .8s ease; }
+    .vsl-player.thumb-off .vsl-thumb { opacity:0; }
+    .vsl-player .vsl-sound-badge, .vsl-player .vsl-play-overlay, .vsl-player .vsl-controls, .vsl-player .vsl-progress-wrap { z-index:2; }
     .vsl-play-overlay {
       position: absolute;
       inset: 0;
@@ -1366,9 +1369,10 @@
         <div class="v5-media">
           <div class="v5-video-shell">
             <div class="vsl-player" id="core-vsl-player">
-              <video id="core-vsl-video" playsinline webkit-playsinline disablepictureinpicture controlslist="nofullscreen nodownload noremoteplayback" preload="metadata" poster="../assets/Pages/Academy/vsl/vsl-academy-v12.jpg">
-                <source src="../assets/Pages/Academy/vsl/vsl-academy-v12.mp4" type="video/mp4">
+              <video id="core-vsl-video" playsinline webkit-playsinline disablepictureinpicture controlslist="nofullscreen nodownload noremoteplayback" preload="metadata" poster="../assets/Pages/Academy/vsl/vsl-academy-v13.jpg">
+                <source src="../assets/Pages/Academy/vsl/vsl-academy-v13.mp4" type="video/mp4">
               </video>
+              <img class="vsl-thumb" src="../assets/Pages/Academy/vsl/vsl-academy-v13.jpg" alt="" aria-hidden="true">
               <div class="vsl-sound-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="m22 9-6 6"/><path d="m16 9 6 6"/></svg><span>Tap for sound</span></div>
               <div class="vsl-play-overlay" id="core-vsl-overlay">
                 <svg viewBox="0 0 80 80" fill="none"><circle cx="40" cy="40" r="38" fill="rgba(255,104,62,0.9)"/><polygon points="32,24 60,40 32,56" fill="#0a0a0a"/></svg>
@@ -1935,8 +1939,10 @@
         if (player.classList.contains('started')) return;
         video.muted = true; video.setAttribute('muted', '');
         var pr = video.play();
-        if (pr && pr.then) pr.then(function() { if (player.classList.contains('started')) return; previewing = true; player.classList.add('preview', 'playing'); }).catch(function(){});
-      }, 1000);
+        if (pr && pr.then) pr.then(function() { if (player.classList.contains('started')) return; previewing = true; player.classList.add('preview', 'playing'); }).catch(function(){ player.classList.add('thumb-off'); });
+      }, 1200);
+      // 23-12: thumbnail fades into the video as soon as it actually plays
+      video.addEventListener('playing', function() { player.classList.add('thumb-off'); });
       player.addEventListener('click', function(e) {
         if (previewing) {
           e.stopImmediatePropagation();
